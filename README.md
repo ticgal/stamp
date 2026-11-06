@@ -10,10 +10,12 @@ Presets use a fixed color code, so every Stamp install signals the same environm
 
 | Environment | Color |
 | --- | --- |
-| Development | Green `#15803d` |
-| Testing | Yellow `#a16207` |
-| Preproduction | Orange `#f97316` |
+| Development | Green `#48c063` |
+| Testing | Orange `#ffa500` |
+| Preproduction | Red-orange `#e75623` |
 | Custom text | The chosen color |
+
+The three preset colors share the same color strength and similar lightness, so with Banner text color on Automatic contrast (the default) all of them get black text, at a contrast of at least 5.8:1.
 
 Custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
 

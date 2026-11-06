@@ -59,9 +59,9 @@ final class Config
     public static function presetColors(): array
     {
         return [
-            'preproduction' => '#f97316',
-            'testing' => '#a16207',
-            'development' => '#15803d',
+            'preproduction' => '#e75623',
+            'testing' => '#ffa500',
+            'development' => '#48c063',
         ];
     }
 
