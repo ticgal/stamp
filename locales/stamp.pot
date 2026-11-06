@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 22:39+0100\n"
+"POT-Creation-Date: 2026-11-06 23:27+0100\n"
 "PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,8 +33,8 @@ msgstr ""
 msgid "Development"
 msgstr ""
 
-#: src/Config.php:54 templates/config.html.twig:70
-msgid "Custom text"
+#: src/Config.php:54 src/Config.php:145 src/Config.php:150
+msgid "Custom"
 msgstr ""
 
 #: src/Config.php:83 src/Config.php:96
@@ -58,12 +58,12 @@ msgstr ""
 msgid "Invalid value for %s."
 msgstr ""
 
-#: src/Config.php:145 src/Config.php:150
-msgid "Custom environment"
-msgstr ""
-
 #: templates/config.html.twig:50
 msgid "When inactive, no banner or watermark is shown. Settings are kept."
+msgstr ""
+
+#: templates/config.html.twig:70
+msgid "Text"
 msgstr ""
 
 #: templates/config.html.twig:77
@@ -72,7 +72,11 @@ msgid ""
 "{username}, {url}, {environment}."
 msgstr ""
 
-#: templates/config.html.twig:87 templates/config.html.twig:96
+#: templates/config.html.twig:80
+msgid "Stamp color"
+msgstr ""
+
+#: templates/config.html.twig:87
 msgid "Display"
 msgstr ""
 
@@ -96,8 +100,12 @@ msgstr ""
 msgid "Watermark only"
 msgstr ""
 
+#: templates/config.html.twig:96
+msgid "Show as"
+msgstr ""
+
 #: templates/config.html.twig:100
-msgid "Automatic contrast"
+msgid "Automatic"
 msgstr ""
 
 #: templates/config.html.twig:101
@@ -109,7 +117,7 @@ msgid "Banner text color"
 msgstr ""
 
 #: templates/config.html.twig:107
-msgid "Watermark appearance"
+msgid "Watermark"
 msgstr ""
 
 #: templates/config.html.twig:109

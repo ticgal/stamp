@@ -51,7 +51,7 @@ final class Config
             'preproduction' => __('Preproduction', 'stamp'),
             'testing' => __('Testing', 'stamp'),
             'development' => __('Development', 'stamp'),
-            'custom' => __('Custom text', 'stamp'),
+            'custom' => __('Custom', 'stamp'),
         ];
     }
 
@@ -142,11 +142,11 @@ final class Config
         }
         // Single-pass substitution: a username containing braces cannot inject another placeholder.
         $text = strtr($config['custom_text'], [
-            '{environment}' => __('Custom environment', 'stamp'),
+            '{environment}' => __('Custom', 'stamp'),
             '{entity}' => $entity,
             '{username}' => $username,
             '{url}' => $url,
         ]);
-        return trim($text) !== '' ? $text : __('Custom environment', 'stamp');
+        return trim($text) !== '' ? $text : __('Custom', 'stamp');
     }
 }

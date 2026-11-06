@@ -87,15 +87,15 @@ foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as
 
 // Substitution is single pass and has a useful fallback for empty anonymous expansion.
 $config = validInput(['environment' => 'custom', 'custom_text' => '{environment}|{entity}|{username}']);
-check(StampConfig::text($config, '{username}', 'alice') === 'Custom environment|{username}|alice', 'Substitution should be single pass');
+check(StampConfig::text($config, '{username}', 'alice') === 'Custom|{username}|alice', 'Substitution should be single pass');
 $config['custom_text'] = '{entity}{username}';
-check(StampConfig::text($config) === 'Custom environment', 'Unavailable placeholders should retain a marker');
+check(StampConfig::text($config) === 'Custom', 'Unavailable placeholders should retain a marker');
 
 // {url} expands in the same single pass and stays literal.
 $config = validInput(['environment' => 'custom', 'custom_text' => '{url} {username}']);
 check(StampConfig::text($config, '', '{url}', 'testing.example.com:8443/glpi') === 'testing.example.com:8443/glpi {url}', 'URL placeholder should expand once');
 $config['custom_text'] = '{url}';
-check(StampConfig::text($config) === 'Custom environment', 'Empty URL outside a request should keep the fallback label');
+check(StampConfig::text($config) === 'Custom', 'Empty URL outside a request should keep the fallback label');
 
 // Active switch: explicit 0/1 only, defaulting to enabled.
 check(StampConfig::defaults()['enabled'] === 1, 'Stamp should default to enabled');

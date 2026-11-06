@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 22:39+0100\n"
-"PO-Revision-Date: 2026-11-06 22:39+0100\n"
+"POT-Creation-Date: 2026-11-06 23:27+0100\n"
+"PO-Revision-Date: 2026-11-06 23:27+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -33,9 +33,9 @@ msgstr "Testing"
 msgid "Development"
 msgstr "Development"
 
-#: src/Config.php:54 templates/config.html.twig:70
-msgid "Custom text"
-msgstr "Custom text"
+#: src/Config.php:54 src/Config.php:145 src/Config.php:150
+msgid "Custom"
+msgstr "Custom"
 
 #: src/Config.php:83 src/Config.php:96
 msgid "Invalid selection."
@@ -58,13 +58,13 @@ msgstr "Choose a valid color."
 msgid "Invalid value for %s."
 msgstr "Invalid value for %s."
 
-#: src/Config.php:145 src/Config.php:150
-msgid "Custom environment"
-msgstr "Custom environment"
-
 #: templates/config.html.twig:50
 msgid "When inactive, no banner or watermark is shown. Settings are kept."
 msgstr "When inactive, no banner or watermark is shown. Settings are kept."
+
+#: templates/config.html.twig:70
+msgid "Text"
+msgstr "Text"
 
 #: templates/config.html.twig:77
 msgid ""
@@ -74,7 +74,11 @@ msgstr ""
 "Up to 500 characters, shown as plain text. Placeholders: {entity}, "
 "{username}, {url}, {environment}."
 
-#: templates/config.html.twig:87 templates/config.html.twig:96
+#: templates/config.html.twig:80
+msgid "Stamp color"
+msgstr "Stamp color"
+
+#: templates/config.html.twig:87
 msgid "Display"
 msgstr "Display"
 
@@ -98,9 +102,13 @@ msgstr "Banner only"
 msgid "Watermark only"
 msgstr "Watermark only"
 
+#: templates/config.html.twig:96
+msgid "Show as"
+msgstr "Show as"
+
 #: templates/config.html.twig:100
-msgid "Automatic contrast"
-msgstr "Automatic contrast"
+msgid "Automatic"
+msgstr "Automatic"
 
 #: templates/config.html.twig:101
 msgid "White"
@@ -111,8 +119,8 @@ msgid "Banner text color"
 msgstr "Banner text color"
 
 #: templates/config.html.twig:107
-msgid "Watermark appearance"
-msgstr "Watermark appearance"
+msgid "Watermark"
+msgstr "Watermark"
 
 #: templates/config.html.twig:109
 msgid "Opacity (%)"

@@ -7,7 +7,8 @@
 
 - Choose whether the stamp also appears on the login and password pages.
 - Preset environments now use fixed colors: green for Development, orange for Testing and red-orange for Preproduction, all with black text.
-- The color picker now applies only to Custom text.
+- The color picker now applies only to Custom.
+- Clearer settings labels: Custom, Text, Stamp color, Show as, Automatic and Watermark.
 - Introduce environment labels for GLPI 12.
 - Choose Preproduction, Testing, Development, or custom text.
 - Display an environment banner, watermark, or both.
@@ -18,7 +19,7 @@
 - Configure Stamp from its own tab under Setup > General.
 - Turn the environment label off without losing its settings.
 - Show the current GLPI address in custom labels with {url}.
-- Show the custom text field only when Custom text is selected.
+- Show the custom text field only when Custom is selected.
 - Match the look of GLPI's other general settings tabs.
 
 ### Bugs
