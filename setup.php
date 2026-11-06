@@ -32,7 +32,6 @@
 declare(strict_types=1);
 
 use Glpi\Plugin\Hooks;
-
 use GlpiPlugin\Stamp\Header;
 use GlpiPlugin\Stamp\Settings;
 
@@ -62,10 +61,12 @@ function plugin_init_stamp(): void
     $PLUGIN_HOOKS['config_page']['stamp'] = '../../front/config.form.php?forcetab=' . rawurlencode(Settings::class . '$1');
     // Resolve context when Twig renders the header, after request/session changes.
     foreach ([Hooks::ADD_HEADER_TAG => false, Hooks::ADD_HEADER_TAG_ANONYMOUS_PAGE => true] as $hook => $anonymous) {
-        $PLUGIN_HOOKS[$hook]['stamp'] = [[
-            'tag' => 'meta',
-            'properties' => ['name' => 'stamp-config', 'content' => new Header($anonymous)],
-        ]];
+        $PLUGIN_HOOKS[$hook]['stamp'] = [
+            [
+                'tag' => 'meta',
+                'properties' => ['name' => 'stamp-config', 'content' => new Header($anonymous)],
+            ],
+        ];
     }
     foreach ([Hooks::ADD_CSS, Hooks::ADD_CSS_ANONYMOUS_PAGE] as $hook) {
         $PLUGIN_HOOKS[$hook]['stamp'] = 'css/stamp.css';

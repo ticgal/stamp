@@ -66,12 +66,14 @@ final class Config
             throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
         }
         $result['enabled'] = (int) $input['enabled'];
-        foreach ([
-            'environment' => ['preproduction', 'testing', 'development', 'custom'],
-            'mode' => ['both', 'banner', 'watermark'],
-            'banner_text_color' => ['auto', 'white', 'black'],
-            'position' => ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
-        ] as $name => $allowed) {
+        foreach (
+            [
+                'environment' => ['preproduction', 'testing', 'development', 'custom'],
+                'mode' => ['both', 'banner', 'watermark'],
+                'banner_text_color' => ['auto', 'white', 'black'],
+                'position' => ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
+            ] as $name => $allowed
+        ) {
             if (!isset($input[$name]) || !is_string($input[$name]) || !in_array($input[$name], $allowed, true)) {
                 throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
             }
