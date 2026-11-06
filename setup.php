@@ -45,7 +45,10 @@ function plugin_version_stamp(): array
         'version' => PLUGIN_STAMP_VERSION,
         'author' => 'TICGAL',
         'license' => 'AGPLv3+',
-        'requirements' => ['glpi' => ['min' => '12.0.0', 'max' => '12.0.99']],
+        'requirements' => [
+            'glpi' => ['min' => '12.0.0', 'max' => '12.0.99'],
+            'php' => ['min' => '8.3'],
+        ],
     ];
 }
 
