@@ -156,6 +156,8 @@ FILES_TO_DELETE=(
     # development folders
     "tools"
     "tests"
+    # internal plans, findings and manual sources (also export-ignored)
+    "docs"
     "phpunit"
     # internal process docs, not part of the shipped plugin
     "CONTRIBUTING.md"
