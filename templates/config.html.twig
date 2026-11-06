@@ -38,9 +38,6 @@
     {% set is_custom = config.environment == 'custom' %}
 
     {{ fields.largeTitle(__('Environment'), 'ti ti-rubber-stamp', true) }}
-    <div class="col-12 mb-3 px-3">
-        <p class="text-secondary mb-0">{{ __('Identify this GLPI environment for everyone.', 'stamp') }}</p>
-    </div>
     {% if error %}
         <div class="col-12 px-3">
             <div class="alert alert-danger" role="alert">{{ error }}</div>
@@ -72,7 +69,6 @@
 
     {{ fields.textField('custom_text', config.custom_text, __('Custom text', 'stamp'), {
         id: 'stamp-text',
-        full_width: true,
         maxlength: 1000,
         required: config.enabled and is_custom,
         disabled: not is_custom,
@@ -83,7 +79,6 @@
     {# Presets use fixed colors; the picker only applies to Custom text. A disabled input is not submitted. #}
     {{ fields.colorField('color', config.color, __('Color'), {
         id: 'stamp-color',
-        full_width: true,
         disabled: not is_custom,
         add_field_class: is_custom ? '' : 'd-none',
         add_field_attribs: {'data-stamp-custom-field': 'true'},
@@ -92,7 +87,6 @@
     {{ fields.largeTitle(__('Display', 'stamp'), 'ti ti-layout-navbar') }}
     {{ fields.sliderField('show_on_login', config.show_on_login, __('Show on login', 'stamp'), {
         id: 'stamp-show-on-login',
-        full_width: true,
         helper: __('Also show the stamp on the login and password-reset pages.', 'stamp'),
     }) }}
     {{ fields.dropdownArrayField('mode', config.mode, {
@@ -101,7 +95,6 @@
         'watermark': __('Watermark only', 'stamp'),
     }, __('Display', 'stamp'), {
         rand: '_stamp',
-        full_width: true,
     }) }}
     {{ fields.dropdownArrayField('banner_text_color', config.banner_text_color, {
         'auto': __('Automatic contrast', 'stamp'),
@@ -109,7 +102,6 @@
         'black': __('Black'),
     }, __('Banner text color', 'stamp'), {
         rand: '_stamp',
-        full_width: true,
     }) }}
 
     {{ fields.largeTitle(__('Watermark appearance', 'stamp'), 'ti ti-droplet') }}
@@ -123,8 +115,6 @@
             min: field.min,
             max: field.max,
             required: true,
-            field_class: 'col-12 col-md-6 col-xl-3',
-        is_horizontal: false,
         }) }}
     {% endfor %}
     {{ fields.dropdownArrayField('position', config.position, {
@@ -135,7 +125,5 @@
         'bottom-right': __('Bottom right', 'stamp'),
     }, __('Position'), {
         rand: '_stamp',
-        field_class: 'col-12 col-md-6 col-xl-3',
-        is_horizontal: false,
     }) }}
 {% endblock %}

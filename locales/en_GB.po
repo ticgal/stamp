@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 18:23+0100\n"
-"PO-Revision-Date: 2026-11-06 18:23+0100\n"
+"POT-Creation-Date: 2026-11-06 22:39+0100\n"
+"PO-Revision-Date: 2026-11-06 22:39+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -33,7 +33,7 @@ msgstr "Testing"
 msgid "Development"
 msgstr "Development"
 
-#: src/Config.php:54 templates/config.html.twig:78
+#: src/Config.php:54 templates/config.html.twig:70
 msgid "Custom text"
 msgstr "Custom text"
 
@@ -62,15 +62,11 @@ msgstr "Invalid value for %s."
 msgid "Custom environment"
 msgstr "Custom environment"
 
-#: templates/config.html.twig:42
-msgid "Identify this GLPI environment for everyone."
-msgstr "Identify this GLPI environment for everyone."
-
-#: templates/config.html.twig:53
+#: templates/config.html.twig:50
 msgid "When inactive, no banner or watermark is shown. Settings are kept."
 msgstr "When inactive, no banner or watermark is shown. Settings are kept."
 
-#: templates/config.html.twig:75
+#: templates/config.html.twig:77
 msgid ""
 "Up to 500 characters, shown as plain text. Placeholders: {entity}, "
 "{username}, {url}, {environment}."
@@ -78,74 +74,74 @@ msgstr ""
 "Up to 500 characters, shown as plain text. Placeholders: {entity}, "
 "{username}, {url}, {environment}."
 
-#: templates/config.html.twig:98 templates/config.html.twig:108
+#: templates/config.html.twig:87 templates/config.html.twig:96
 msgid "Display"
 msgstr "Display"
 
-#: templates/config.html.twig:99
+#: templates/config.html.twig:88
 msgid "Show on login"
 msgstr "Show on login"
 
-#: templates/config.html.twig:102
+#: templates/config.html.twig:90
 msgid "Also show the stamp on the login and password-reset pages."
 msgstr "Also show the stamp on the login and password-reset pages."
 
-#: templates/config.html.twig:105
+#: templates/config.html.twig:93
 msgid "Banner and watermark"
 msgstr "Banner and watermark"
 
-#: templates/config.html.twig:106
+#: templates/config.html.twig:94
 msgid "Banner only"
 msgstr "Banner only"
 
-#: templates/config.html.twig:107
+#: templates/config.html.twig:95
 msgid "Watermark only"
 msgstr "Watermark only"
 
-#: templates/config.html.twig:114
+#: templates/config.html.twig:100
 msgid "Automatic contrast"
 msgstr "Automatic contrast"
 
-#: templates/config.html.twig:115
+#: templates/config.html.twig:101
 msgid "White"
 msgstr "White"
 
-#: templates/config.html.twig:117
+#: templates/config.html.twig:103
 msgid "Banner text color"
 msgstr "Banner text color"
 
-#: templates/config.html.twig:123
+#: templates/config.html.twig:107
 msgid "Watermark appearance"
 msgstr "Watermark appearance"
 
-#: templates/config.html.twig:125
+#: templates/config.html.twig:109
 msgid "Opacity (%)"
 msgstr "Opacity (%)"
 
-#: templates/config.html.twig:126
+#: templates/config.html.twig:110
 msgid "Font size (px)"
 msgstr "Font size (px)"
 
-#: templates/config.html.twig:127
+#: templates/config.html.twig:111
 msgid "Rotation (degrees)"
 msgstr "Rotation (degrees)"
 
-#: templates/config.html.twig:139
+#: templates/config.html.twig:121
 msgid "Center"
 msgstr "Center"
 
-#: templates/config.html.twig:140
+#: templates/config.html.twig:122
 msgid "Top left"
 msgstr "Top left"
 
-#: templates/config.html.twig:141
+#: templates/config.html.twig:123
 msgid "Top right"
 msgstr "Top right"
 
-#: templates/config.html.twig:142
+#: templates/config.html.twig:124
 msgid "Bottom left"
 msgstr "Bottom left"
 
-#: templates/config.html.twig:143
+#: templates/config.html.twig:125
 msgid "Bottom right"
 msgstr "Bottom right"
