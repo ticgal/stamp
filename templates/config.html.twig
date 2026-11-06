@@ -67,9 +67,10 @@
         </div>
     </fieldset>
 
+    {# maxlength counts UTF-16 units, so 500 supplementary characters fit; the 500 code point limit is enforced by JS and Config::validate(). #}
     {{ fields.textField('custom_text', config.custom_text, __('Text', 'stamp'), {
         id: 'stamp-text',
-        maxlength: 1000, {# UTF-16 units, so 500 supplementary characters fit; the 500 code point limit is enforced by JS and Config::validate(). #}
+        maxlength: 1000,
         required: config.enabled and is_custom,
         disabled: not is_custom,
         add_field_class: is_custom ? '' : 'd-none',

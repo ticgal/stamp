@@ -41,13 +41,16 @@ final class Header implements \Stringable
     public function __toString(): string
     {
         $config = Config::read();
-        if ($config['enabled'] !== 1 || ($this->anonymous && $config['show_on_login'] !== 1)) {
+        // Core renders some pages without a session through the standard header hook (404/error
+        // pages, the public FAQ), so treat any request with no logged-in user as anonymous.
+        $anonymous = $this->anonymous || \Session::getLoginUserID() === false;
+        if ($config['enabled'] !== 1 || ($anonymous && $config['show_on_login'] !== 1)) {
             // Inactive, or hidden on pre-login pages: publish nothing but the switch, so no overlay or banner space is created.
             return json_encode(['enabled' => false], JSON_THROW_ON_ERROR);
         }
         $entityName = '';
         $username = '';
-        if (!$this->anonymous && \Session::getLoginUserID()) {
+        if (!$anonymous) {
             $entity = new \Entity();
             if ($entity->getFromDB(\Session::getActiveEntity())) {
                 $entityName = (string) $entity->fields['completename'];

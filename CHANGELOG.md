@@ -24,6 +24,8 @@
 
 ### Bugs
 
+- Saving Stamp settings now asks you to confirm your identity, like GLPI's own settings.
+- With Show on login off, logged-out visitors no longer see the stamp on error pages or the public FAQ.
 - Keep the watermark above tabs, panels, and dialogs while allowing clicks through it.
 - Keep rotated watermarks inside small screens.
 - Choose a readable banner text color automatically.

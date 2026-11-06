@@ -10,9 +10,9 @@ final class Config
 }
 final class Session
 {
-    public static int $userId = 0;
+    public static int|false $userId = false;
     public static int $entityId = 0;
-    public static function getLoginUserID(): int { return self::$userId; }
+    public static function getLoginUserID(): int|false { return self::$userId; }
     public static function getActiveEntity(): int { return self::$entityId; }
 }
 final class Entity
@@ -76,7 +76,13 @@ Config::$values['plugin:stamp']['show_on_login'] = '0';
 check(json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERROR) === ['enabled' => false], 'Hidden on login should publish only the switch');
 $loggedIn = json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR);
 check($loggedIn['enabled'] === true && !array_key_exists('show_on_login', $loggedIn), 'Logged-in pages should still render without the login flag');
+// Pages core renders without a session through the standard header hook (404, public FAQ).
+Session::$userId = false;
+check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR) === ['enabled' => false], 'Standard header without a session should follow Show on login');
 Config::$values['plugin:stamp']['show_on_login'] = '1';
+$noSession = json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR);
+check($noSession['enabled'] === true && $noSession['text'] === '<b></b> / ', 'Standard header without a session should omit identity');
+Session::$userId = 7;
 check(json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERROR)['enabled'] === true, 'Shown on login should render on anonymous pages');
 
 // Presets publish their fixed color; custom text publishes the saved color.
