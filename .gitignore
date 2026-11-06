@@ -1,0 +1,2 @@
+# Local manual publishing credentials must never be committed.
+/tools/manual-generator/manual.env

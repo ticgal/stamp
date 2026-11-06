@@ -1,0 +1,54 @@
+<div class="card mx-auto" style="max-width: 850px">
+  <div class="card-header"><h1 class="card-title">Stamp</h1></div>
+  <div class="card-body">
+    <p>{{ __('Identify this GLPI environment for everyone, including on the login page.', 'stamp') }}</p>
+    {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <fieldset class="mb-3">
+        <legend>{{ __('Environment', 'stamp') }}</legend>
+        {% for value, label in environments %}
+          <label class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="environment" value="{{ value }}" {% if config.environment == value %}checked{% endif %}>
+            <span class="form-check-label">{{ label }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <div class="mb-3">
+        <label class="form-label" for="stamp-text">{{ __('Custom text', 'stamp') }}</label>
+        <input class="form-control" id="stamp-text" name="custom_text" value="{{ config.custom_text }}" maxlength="500" aria-describedby="stamp-text-help">
+        <div class="form-text" id="stamp-text-help">{{ __('Used when Custom text is selected. Plain text only. Placeholders: {entity}, {username}, {environment}. On the login page, entity and username are empty; environment resolves to Custom.', 'stamp') }}</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="stamp-mode">{{ __('Display', 'stamp') }}</label>
+        <select class="form-select" id="stamp-mode" name="mode">
+          {% for value, label in {'both': __('Banner and watermark', 'stamp'), 'banner': __('Banner only', 'stamp'), 'watermark': __('Watermark only', 'stamp')} %}
+            <option value="{{ value }}" {% if config.mode == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="stamp-color">{{ __('Color', 'stamp') }}</label>
+        <input class="form-control form-control-color" type="color" id="stamp-color" name="color" value="{{ config.color }}">
+      </div>
+      <fieldset>
+        <legend>{{ __('Watermark appearance', 'stamp') }}</legend>
+        {% for name, label in {'opacity': __('Opacity (%)', 'stamp'), 'size': __('Font size (px)', 'stamp'), 'rotation': __('Rotation (degrees)', 'stamp')} %}
+          <div class="mb-3">
+            <label class="form-label" for="stamp-{{ name }}">{{ label }}</label>
+            <input class="form-control" type="number" id="stamp-{{ name }}" name="{{ name }}" value="{{ attribute(config, name) }}" min="{{ name == 'rotation' ? -60 : (name == 'opacity' ? 5 : 20) }}" max="{{ name == 'rotation' ? 60 : (name == 'opacity' ? 50 : 120) }}" required>
+          </div>
+        {% endfor %}
+        <div class="mb-3">
+          <label class="form-label" for="stamp-position">{{ __('Position', 'stamp') }}</label>
+          <select class="form-select" id="stamp-position" name="position">
+            {% for value, label in {'center': __('Center', 'stamp'), 'top-left': __('Top left', 'stamp'), 'top-right': __('Top right', 'stamp'), 'bottom-left': __('Bottom left', 'stamp'), 'bottom-right': __('Bottom right', 'stamp')} %}
+              <option value="{{ value }}" {% if config.position == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">{{ __('Save') }}</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+.glpi-stamp-banner {
+  position: fixed;
+  z-index: 10000;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: block;
+  min-height: 2.5rem;
+  padding: 0.65rem 1rem;
+  background: var(--stamp-color, #c6531b);
+  color: #fff;
+  font: 600 0.95rem/1.35 sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.glpi-stamp-has-banner {
+  padding-bottom: calc(var(--stamp-original-padding-bottom, 0px) + var(--stamp-banner-height, 0px));
+}
+
+.glpi-stamp-watermark {
+  position: fixed;
+  z-index: 9999;
+  max-width: 90vw;
+  color: var(--stamp-color, #c6531b);
+  font: 700 var(--stamp-size, 48px)/1.15 sans-serif;
+  opacity: var(--stamp-opacity, 0.18);
+  pointer-events: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transform: translate(-50%, -50%) rotate(var(--stamp-rotation, -30deg));
+  user-select: none;
+}
+
+.glpi-stamp-position-center {
+  top: 50%;
+  left: 50%;
+}
+
+.glpi-stamp-position-top-left {
+  top: 8%;
+  left: 8%;
+  transform: translate(0, 0) rotate(var(--stamp-rotation, -30deg));
+}
+
+.glpi-stamp-position-top-right {
+  top: 8%;
+  right: 8%;
+  transform: translate(0, 0) rotate(var(--stamp-rotation, -30deg));
+}
+
+.glpi-stamp-position-bottom-left {
+  bottom: 8%;
+  left: 8%;
+  transform: translate(0, 0) rotate(var(--stamp-rotation, -30deg));
+}
+
+.glpi-stamp-position-bottom-right {
+  right: 8%;
+  bottom: 8%;
+  transform: translate(0, 0) rotate(var(--stamp-rotation, -30deg));
+}
+
+@media (max-width: 600px) {
+  .glpi-stamp-banner {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .glpi-stamp-watermark {
+    max-width: 84vw;
+    font-size: min(var(--stamp-size, 48px), 14vw);
+  }
+}
