@@ -35,7 +35,7 @@ use GlpiPlugin\Stamp\Config as StampConfig;
 use GlpiPlugin\Stamp\Settings;
 
 // GLPI 12 bootstraps legacy plugin routes before executing this file.
-Session::checkRight('config', UPDATE);
+Session::checkRight(Config::$rightname, UPDATE);
 if (!Plugin::isPluginActive('stamp')) {
     throw new Glpi\Exception\Http\NotFoundHttpException();
 }

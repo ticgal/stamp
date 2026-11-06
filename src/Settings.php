@@ -43,7 +43,7 @@ final class Settings extends \CommonGLPI
 
     public function getTabNameForItem(\CommonGLPI $item, $withtemplate = 0): string
     {
-        return $item instanceof \Config && \Session::haveRight('config', UPDATE)
+        return $item instanceof \Config && \Session::haveRight(\Config::$rightname, UPDATE)
             ? self::createTabEntry('Stamp', 0, null, 'ti ti-rubber-stamp') : '';
     }
 
@@ -53,7 +53,7 @@ final class Settings extends \CommonGLPI
             return false;
         }
         // Tab AJAX requests must enforce the same permission as the save endpoint.
-        \Session::checkRight('config', UPDATE);
+        \Session::checkRight(\Config::$rightname, UPDATE);
         $submitted = $_SESSION['plugin_stamp_form'] ?? null;
         unset($_SESSION['plugin_stamp_form']);
         \Glpi\Application\View\TemplateRenderer::getInstance()->display('@stamp/config.html.twig', [

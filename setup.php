@@ -55,7 +55,6 @@ function plugin_version_stamp(): array
 function plugin_init_stamp(): void
 {
     global $PLUGIN_HOOKS;
-    $PLUGIN_HOOKS['csrf_compliant']['stamp'] = true;
     if (!Plugin::isPluginActive('stamp')) {
         return;
     }
