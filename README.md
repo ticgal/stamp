@@ -4,14 +4,15 @@ Stamp identifies a GLPI 12 instance with an environment banner, a text watermark
 
 Extract the package into GLPI's `plugins` directory, so that `plugins/stamp/setup.php` exists. Install and activate **Stamp** in **Setup → Plugins**, then open **Setup → General → Stamp**. The plugin’s Configure link also opens this settings tab. GLPI may ask you to confirm your identity before entering general settings. Only users with permission to update GLPI's general configuration can change settings.
 
-Select Preproduction, Testing, Development, or Custom text. Choose the display mode and color, then set watermark opacity (5–50%), font size (20–120 px), rotation (−60 to 60°), and position. Banner text color can be Automatic contrast, White, or Black. Automatic contrast selects the foreground from the background; choose White to keep white lettering explicitly. Settings apply instance-wide; there are no profile or entity filters and no dismissal or live preview.
+Use **Active** to turn the banner and watermark off without losing your settings; it is on by default. Select Preproduction, Testing, Development, or Custom text; the Custom text field appears only for Custom text, and switching to a preset keeps the saved text. Choose the display mode and color, then set watermark opacity (5–50%), font size (20–120 px), rotation (−60 to 60°), and position. Banner text color can be Automatic contrast, White, or Black. Automatic contrast selects the foreground from the background; choose White to keep white lettering explicitly. Settings apply instance-wide; there are no profile or entity filters and no dismissal or live preview.
 
-Custom text accepts up to 500 Unicode code points. It displays literally, including HTML-like text. Available placeholders:
+Custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
 
 | Placeholder | Value |
 | --- | --- |
 | `{entity}` | Current entity's complete name; empty on anonymous pages |
 | `{username}` | Current login name; empty on anonymous pages |
+| `{url}` | Host, port and GLPI path of the current address, such as `testing.example.com:8443/glpi`; no scheme, page or query |
 | `{environment}` | “Custom environment” when Custom text is selected |
 
 Placeholders apply to Custom text only and expand once. If expansion is empty, the marker reads “Custom environment”. Preset environments display their translated names. Deactivation removes the display; reinstallation preserves settings; uninstall removes Stamp's settings.

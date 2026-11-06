@@ -13,6 +13,10 @@
 - Use a rubber-stamp icon on the settings tab and environment ribbon.
 - Include user or entity names in custom labels.
 - Configure Stamp from its own tab under Setup > General.
+- Turn the environment label off without losing its settings.
+- Show the current GLPI address in custom labels with {url}.
+- Show the custom text field only when Custom text is selected.
+- Match the look of GLPI's other general settings tabs.
 
 ### Bugs
 
