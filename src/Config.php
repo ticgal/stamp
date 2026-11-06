@@ -39,7 +39,7 @@ final class Config
     public static function defaults(): array
     {
         return [
-            'enabled' => 1, 'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
+            'enabled' => 1, 'show_on_login' => 1, 'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
             'color' => '#9a3412', 'opacity' => 15, 'size' => 64,
             'rotation' => -30, 'position' => 'center', 'banner_text_color' => 'auto',
         ];
@@ -55,6 +55,22 @@ final class Config
         ];
     }
 
+    /** Fixed traffic-light colors: the closer to production, the warmer. Production is not a preset. */
+    public static function presetColors(): array
+    {
+        return [
+            'preproduction' => '#c2410c',
+            'testing' => '#b45309',
+            'development' => '#15803d',
+        ];
+    }
+
+    /** Color shown for the configured environment: the preset color, or the saved color for custom text. */
+    public static function displayColor(array $config): string
+    {
+        return self::presetColors()[$config['environment']] ?? $config['color'];
+    }
+
     /**
      * @param array $input Submitted or stored values.
      * @param array $saved Current settings; supplies custom text when the hidden field is not submitted.
@@ -62,10 +78,12 @@ final class Config
     public static function validate(array $input, array $saved = []): array
     {
         $result = self::defaults();
-        if (!in_array($input['enabled'] ?? null, [0, 1, '0', '1'], true)) {
-            throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
+        foreach (['enabled', 'show_on_login'] as $name) {
+            if (!in_array($input[$name] ?? null, [0, 1, '0', '1'], true)) {
+                throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
+            }
+            $result[$name] = (int) $input[$name];
         }
-        $result['enabled'] = (int) $input['enabled'];
         foreach (
             [
                 'environment' => ['preproduction', 'testing', 'development', 'custom'],
@@ -88,10 +106,12 @@ final class Config
         if ($result['enabled'] === 1 && $result['environment'] === 'custom' && $result['custom_text'] === '') {
             throw new \InvalidArgumentException(__('Enter custom text.', 'stamp'));
         }
-        if (!isset($input['color']) || !is_string($input['color']) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $input['color'])) {
+        // The color input is disabled for presets too, so keep the saved color (or the default) when it is absent.
+        $color = array_key_exists('color', $input) ? $input['color'] : ($saved['color'] ?? $result['color']);
+        if (!is_string($color) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $color)) {
             throw new \InvalidArgumentException(__('Choose a valid color.', 'stamp'));
         }
-        $result['color'] = $input['color'];
+        $result['color'] = $color;
         foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $name => [$min, $max]) {
             if (!is_int($input[$name] ?? null) && !is_string($input[$name] ?? null)) {
                 throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));

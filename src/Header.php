@@ -41,8 +41,8 @@ final class Header implements \Stringable
     public function __toString(): string
     {
         $config = Config::read();
-        if ($config['enabled'] !== 1) {
-            // Inactive: publish nothing but the switch, so no overlay or banner space is created.
+        if ($config['enabled'] !== 1 || ($this->anonymous && $config['show_on_login'] !== 1)) {
+            // Inactive, or hidden on pre-login pages: publish nothing but the switch, so no overlay or banner space is created.
             return json_encode(['enabled' => false], JSON_THROW_ON_ERROR);
         }
         $entityName = '';
@@ -55,7 +55,8 @@ final class Header implements \Stringable
             $username = (string) ($_SESSION['glpiname'] ?? '');
         }
         $config['text'] = Config::text($config, $entityName, $username, self::currentUrl());
-        unset($config['custom_text']);
+        $config['color'] = Config::displayColor($config);
+        unset($config['custom_text'], $config['show_on_login']);
         $config['enabled'] = true;
         return json_encode($config, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
     }

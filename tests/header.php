@@ -71,4 +71,18 @@ foreach ([false, true] as $isAnonymous) {
 Config::$values['plugin:stamp']['enabled'] = '1';
 check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['enabled'] === true, 'Active payload should be flagged enabled');
 
+// Show on login off: pre-login pages publish only the switch; logged-in pages still render.
+Config::$values['plugin:stamp']['show_on_login'] = '0';
+check(json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERROR) === ['enabled' => false], 'Hidden on login should publish only the switch');
+$loggedIn = json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR);
+check($loggedIn['enabled'] === true && !array_key_exists('show_on_login', $loggedIn), 'Logged-in pages should still render without the login flag');
+Config::$values['plugin:stamp']['show_on_login'] = '1';
+check(json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERROR)['enabled'] === true, 'Shown on login should render on anonymous pages');
+
+// Presets publish their fixed color; custom text publishes the saved color.
+Config::$values['plugin:stamp']['color'] = '#123456';
+check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['color'] === '#123456', 'Custom text should use the saved color');
+Config::$values['plugin:stamp']['environment'] = 'testing';
+check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['color'] === '#b45309', 'Testing preset should ignore the saved color');
+
 echo "Header checks passed\n";

@@ -60,6 +60,7 @@ final class Settings extends \CommonGLPI
             'config' => $submitted['config'] ?? Config::read(),
             'error' => $submitted['error'] ?? null,
             'environments' => Config::environments(),
+            'preset_colors' => Config::presetColors(),
             'action' => \Html::getPrefixedUrl('/plugins/stamp/front/config.form.php'),
         ]);
         return true;

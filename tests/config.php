@@ -128,6 +128,33 @@ check(StampConfig::read()['enabled'] === 1, 'Existing installations should stay 
 Config::$values['plugin:stamp'] = ['enabled' => '0'] + StampConfig::defaults();
 check(StampConfig::read()['enabled'] === 0, 'Stored disabled value should be read');
 
+// Show on login: explicit 0/1 only, default on, and missing stored values read as on.
+check(StampConfig::defaults()['show_on_login'] === 1, 'Show on login should default to on');
+foreach ([0, 1, '0', '1'] as $value) {
+    check(StampConfig::validate(validInput(['show_on_login' => $value]))['show_on_login'] === (int) $value, "Show on login $value should pass");
+}
+foreach (['', '2', 'on', true, [], null] as $value) {
+    rejects(validInput(['show_on_login' => $value]), 'Invalid show on login value should fail');
+}
+$missing = validInput();
+unset($missing['show_on_login']);
+rejects($missing, 'Missing show on login value should fail');
+Config::$values['plugin:stamp'] = array_diff_key(StampConfig::defaults(), ['show_on_login' => true]);
+check(StampConfig::read()['show_on_login'] === 1, 'Existing installations should keep showing on login');
+
+// Presets submit no color (disabled input): keep the saved color, then the default; a submitted color is still checked.
+$noColor = validInput(['environment' => 'testing']);
+unset($noColor['color']);
+check(StampConfig::validate($noColor, ['color' => '#123456'])['color'] === '#123456', 'Saved color should survive preset saves');
+check(StampConfig::validate($noColor)['color'] === StampConfig::defaults()['color'], 'Missing color without saved color should use the default');
+rejects($noColor + ['color' => 'red'], 'Submitted color keeps its format check');
+
+// Fixed preset colors; only custom text uses the saved color.
+foreach (['preproduction' => '#c2410c', 'testing' => '#b45309', 'development' => '#15803d'] as $preset => $color) {
+    check(StampConfig::displayColor(validInput(['environment' => $preset, 'color' => '#000000'])) === $color, "Preset $preset should use its fixed color");
+}
+check(StampConfig::displayColor(validInput(['environment' => 'custom', 'color' => '#abcdef'])) === '#abcdef', 'Custom text should use the saved color');
+
 // Invalid stored values are ignored as a whole and return safe defaults.
 Config::$values['plugin:stamp'] = ['environment' => ['bad'], 'color' => 'url(javascript:bad)'];
 check(StampConfig::read() === StampConfig::defaults(), 'Corrupt stored config should use defaults');

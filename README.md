@@ -1,10 +1,19 @@
 # Stamp
 
-Stamp identifies a GLPI 12 instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and visitors to the login page. Requires GLPI 12.0.x. Version 0.2.0 is currently unreleased.
+Stamp identifies a GLPI 12 instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Requires GLPI 12.0.x. Version 0.3.0 is currently unreleased.
 
 Extract the package into GLPI's `plugins` directory, so that `plugins/stamp/setup.php` exists. Install and activate **Stamp** in **Setup → Plugins**, then open **Setup → General → Stamp**. The plugin’s Configure link also opens this settings tab. GLPI may ask you to confirm your identity before entering general settings. Only users with permission to update GLPI's general configuration can change settings.
 
-Use **Active** to turn the banner and watermark off without losing your settings; it is on by default. Select Preproduction, Testing, Development, or Custom text; the Custom text field appears only for Custom text, and switching to a preset keeps the saved text. Choose the display mode and color, then set watermark opacity (5–50%), font size (20–120 px), rotation (−60 to 60°), and position. Banner text color can be Automatic contrast, White, or Black. Automatic contrast selects the foreground from the background; choose White to keep white lettering explicitly. Settings apply instance-wide; there are no profile or entity filters and no dismissal or live preview.
+Use **Active** to turn the banner and watermark off without losing your settings; it is on by default. Select Preproduction, Testing, Development, or Custom text. The Custom text and Color fields appear only for Custom text; switching to a preset keeps the saved text and color. Use **Show on login** (on by default) to decide whether the stamp also appears on the pages shown before sign-in: login, forgotten and reset password. Choose the display mode, then set watermark opacity (5–50%), font size (20–120 px), rotation (−60 to 60°), and position. Banner text color can be Automatic contrast, White, or Black. Automatic contrast selects the foreground from the background; choose White to keep white lettering explicitly. Settings apply instance-wide; there are no profile or entity filters and no dismissal or live preview.
+
+Presets use a fixed color code, so every Stamp install signals the same environment the same way. There is no formal standard; Stamp follows the common "traffic light" convention, where the closer to production, the warmer the color. Production is not a preset, so red stays free for Custom text.
+
+| Environment | Color |
+| --- | --- |
+| Development | Green `#15803d` |
+| Testing | Amber `#b45309` |
+| Preproduction | Orange `#c2410c` |
+| Custom text | The chosen color |
 
 Custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
 
@@ -17,6 +26,6 @@ Custom text accepts up to 500 Unicode code points and is required only while Sta
 
 Placeholders apply to Custom text only and expand once. If expansion is empty, the marker reads “Custom environment”. Preset environments display their translated names. Deactivation removes the display; reinstallation preserves settings; uninstall removes Stamp's settings.
 
-Run focused checks with `php tests/config.php` and `php tests/header.php`. Browser checks require Playwright with Chromium: run `node tests/render.cjs` (set `PLAYWRIGHT_MODULE` to an installed Playwright module path when needed). `node tests/glpi.cjs` checks an installed, active plugin in a disposable development instance; configure `GLPI_URL`, `GLPI_USER`, and `GLPI_PASSWORD` (defaults: localhost:60512, glpi/glpi). It temporarily changes Stamp settings and restores them. `node tests/acceptance.cjs` adds role, entity, dialog and adversarial-text checks using GLPI's demo accounts, and `tests/lifecycle.sh` exercises reinstall, deactivation and uninstall in a podman instance (`GLPI_WEB`, `GLPI_DB`, `GLPI_URL`); both restore the original settings. Build an installation archive with `python3 tools/package.py /tmp/stamp-0.2.0.tar.gz`. Packaging includes only runtime files, this README, the changelog, and the license; it excludes internal `docs`, tests, tools, Git metadata, and local credentials.
+Run focused checks with `php tests/config.php` and `php tests/header.php`. Browser checks require Playwright with Chromium: run `node tests/render.cjs` (set `PLAYWRIGHT_MODULE` to an installed Playwright module path when needed). `node tests/glpi.cjs` checks an installed, active plugin in a disposable development instance; configure `GLPI_URL`, `GLPI_USER`, and `GLPI_PASSWORD` (defaults: localhost:60512, glpi/glpi). It temporarily changes Stamp settings and restores them. `node tests/acceptance.cjs` adds role, entity, dialog and adversarial-text checks using GLPI's demo accounts, and `tests/lifecycle.sh` exercises reinstall, deactivation and uninstall in a podman instance (`GLPI_WEB`, `GLPI_DB`, `GLPI_URL`); both restore the original settings. Build an installation archive with `python3 tools/package.py /tmp/stamp-0.3.0.tar.gz`. Packaging includes only runtime files, this README, the changelog, and the license; it excludes internal `docs`, tests, tools, Git metadata, and local credentials.
 
 Author: TICGAL. Licensed under AGPL-3.0-or-later; see [LICENSE](LICENSE). Stamp is a new implementation inspired by the purpose of the Watermark plugin.
