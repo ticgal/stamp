@@ -70,11 +70,6 @@
         </div>
     </fieldset>
 
-    {% set custom_help %}
-        <div class="small text-secondary mt-1" id="stamp-text-help">
-            {{ __('Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}.', 'stamp') }}
-        </div>
-    {% endset %}
     {{ fields.textField('custom_text', config.custom_text, __('Custom text', 'stamp'), {
         id: 'stamp-text',
         full_width: true,
@@ -83,8 +78,7 @@
         disabled: not is_custom,
         add_field_class: is_custom ? '' : 'd-none',
         add_field_attribs: {'data-stamp-custom-field': 'true'},
-        additional_attributes: {'aria-describedby': 'stamp-text-help'},
-        add_field_html: custom_help,
+        helper: __('Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}.', 'stamp'),
     }) }}
     {# Presets use fixed colors; the picker only applies to Custom text. A disabled input is not submitted. #}
     {{ fields.colorField('color', config.color, __('Color'), {
@@ -107,8 +101,7 @@
         'watermark': __('Watermark only', 'stamp'),
     }, __('Display', 'stamp'), {
         rand: '_stamp',
-        field_class: 'col-12 col-lg-6',
-        is_horizontal: false,
+        full_width: true,
     }) }}
     {{ fields.dropdownArrayField('banner_text_color', config.banner_text_color, {
         'auto': __('Automatic contrast', 'stamp'),
@@ -116,8 +109,7 @@
         'black': __('Black'),
     }, __('Banner text color', 'stamp'), {
         rand: '_stamp',
-        field_class: 'col-12 col-lg-6',
-        is_horizontal: false,
+        full_width: true,
     }) }}
 
     {{ fields.largeTitle(__('Watermark appearance', 'stamp'), 'ti ti-droplet') }}
