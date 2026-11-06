@@ -83,6 +83,6 @@ check(json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERROR)['en
 Config::$values['plugin:stamp']['color'] = '#123456';
 check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['color'] === '#123456', 'Custom text should use the saved color');
 Config::$values['plugin:stamp']['environment'] = 'testing';
-check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['color'] === '#b45309', 'Testing preset should ignore the saved color');
+check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['color'] === '#a16207', 'Testing preset should ignore the saved color');
 
 echo "Header checks passed\n";

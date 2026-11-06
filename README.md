@@ -11,7 +11,7 @@ Presets use a fixed color code, so every Stamp install signals the same environm
 | Environment | Color |
 | --- | --- |
 | Development | Green `#15803d` |
-| Testing | Amber `#b45309` |
+| Testing | Yellow `#a16207` |
 | Preproduction | Orange `#c2410c` |
 | Custom text | The chosen color |
 

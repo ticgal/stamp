@@ -60,7 +60,7 @@ final class Config
     {
         return [
             'preproduction' => '#c2410c',
-            'testing' => '#b45309',
+            'testing' => '#a16207',
             'development' => '#15803d',
         ];
     }
