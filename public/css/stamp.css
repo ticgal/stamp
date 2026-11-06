@@ -87,3 +87,12 @@
     font-size: min(var(--stamp-size, 48px), 14vw);
   }
 }
+
+/* Settings tab: on phones, stack full-width labels above their controls so single long words do not break. */
+@media (max-width: 575.98px) {
+  form:has(#stamp-text) .col-12.glpi-full-width > .col-form-label,
+  form:has(#stamp-text) .col-12.glpi-full-width > .field-container {
+    width: 100%;
+    text-align: start;
+  }
+}

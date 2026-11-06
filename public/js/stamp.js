@@ -69,7 +69,7 @@
     if (document.getElementById(bannerId) || document.getElementById(watermarkId)) return;
 
     var config = readConfig();
-    if (!config || typeof config.text !== 'string' || !config.text.trim()) return;
+    if (!config || config.enabled === false || typeof config.text !== 'string' || !config.text.trim()) return;
 
     var modes = ['both', 'banner', 'watermark'];
     var mode = modes.indexOf(config.mode) !== -1 ? config.mode : 'both';
@@ -171,16 +171,37 @@
 
   function setupForm() {
     var customText = document.getElementById('stamp-text');
-    if (customText && !customText.dataset.stampValidation) {
-      customText.dataset.stampValidation = 'true';
-      var validateCustomText = function () {
-        var tooLong = Array.from(customText.value).length > 500;
-        customText.setCustomValidity(tooLong ? 'Please use no more than 500 Unicode code points.' : '');
-      };
-      customText.addEventListener('input', validateCustomText);
-      if (customText.form) customText.form.addEventListener('submit', validateCustomText);
-      validateCustomText();
+    if (!customText || customText.dataset.stampValidation) return;
+    customText.dataset.stampValidation = 'true';
+    var form = customText.form;
+    var field = customText.closest('[data-stamp-custom-field]') || customText;
+
+    var validateCustomText = function () {
+      var tooLong = Array.from(customText.value).length > 500;
+      customText.setCustomValidity(tooLong ? 'Please use no more than 500 Unicode code points.' : '');
+    };
+
+    // Only Custom text needs the field; a disabled input is not submitted, so the server keeps the saved text.
+    var syncCustomText = function () {
+      if (!form) return;
+      var selected = form.querySelector('input[name="environment"]:checked');
+      var isCustom = !!selected && selected.value === 'custom';
+      var enabled = form.querySelector('input[type="checkbox"][name="enabled"]');
+      field.classList.toggle('d-none', !isCustom);
+      customText.disabled = !isCustom;
+      customText.required = isCustom && (!enabled || enabled.checked);
+    };
+
+    customText.addEventListener('input', validateCustomText);
+    if (form) {
+      form.addEventListener('submit', validateCustomText);
+      form.addEventListener('change', function (event) {
+        var name = event.target && event.target.name;
+        if (name === 'environment' || name === 'enabled') syncCustomText();
+      });
     }
+    syncCustomText();
+    validateCustomText();
   }
 
   onReady(function () {
