@@ -150,7 +150,7 @@ check(StampConfig::validate($noColor)['color'] === StampConfig::defaults()['colo
 rejects($noColor + ['color' => 'red'], 'Submitted color keeps its format check');
 
 // Fixed preset colors; only custom text uses the saved color.
-foreach (['preproduction' => '#c2410c', 'testing' => '#a16207', 'development' => '#15803d'] as $preset => $color) {
+foreach (['preproduction' => '#f97316', 'testing' => '#a16207', 'development' => '#15803d'] as $preset => $color) {
     check(StampConfig::displayColor(validInput(['environment' => $preset, 'color' => '#000000'])) === $color, "Preset $preset should use its fixed color");
 }
 check(StampConfig::displayColor(validInput(['environment' => 'custom', 'color' => '#abcdef'])) === '#abcdef', 'Custom text should use the saved color');

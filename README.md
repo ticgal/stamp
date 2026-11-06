@@ -12,7 +12,7 @@ Presets use a fixed color code, so every Stamp install signals the same environm
 | --- | --- |
 | Development | Green `#15803d` |
 | Testing | Yellow `#a16207` |
-| Preproduction | Orange `#c2410c` |
+| Preproduction | Orange `#f97316` |
 | Custom text | The chosen color |
 
 Custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
