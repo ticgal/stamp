@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 18:05+0100\n"
+"POT-Creation-Date: 2026-11-06 18:11+0100\n"
 "PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,33 +37,29 @@ msgstr ""
 msgid "Custom text"
 msgstr ""
 
-#: src/Config.php:66 src/Config.php:76
+#: src/Config.php:66 src/Config.php:78
 msgid "Invalid selection."
 msgstr ""
 
-#: src/Config.php:83
+#: src/Config.php:85
 msgid "Custom text must be at most 500 Unicode characters."
 msgstr ""
 
-#: src/Config.php:87
+#: src/Config.php:89
 msgid "Enter custom text."
 msgstr ""
 
-#: src/Config.php:90
+#: src/Config.php:92
 msgid "Choose a valid color."
 msgstr ""
 
-#: src/Config.php:95 src/Config.php:99
+#: src/Config.php:97 src/Config.php:101
 #, php-format
 msgid "Invalid value for %s."
 msgstr ""
 
-#: src/Config.php:123 src/Config.php:128
+#: src/Config.php:125 src/Config.php:130
 msgid "Custom environment"
-msgstr ""
-
-#: templates/config.html.twig:40 templates/config.html.twig:57
-msgid "Environment"
 msgstr ""
 
 #: templates/config.html.twig:42
@@ -97,20 +93,12 @@ msgstr ""
 msgid "Watermark only"
 msgstr ""
 
-#: templates/config.html.twig:95
-msgid "Color"
-msgstr ""
-
 #: templates/config.html.twig:101
 msgid "Automatic contrast"
 msgstr ""
 
 #: templates/config.html.twig:102
 msgid "White"
-msgstr ""
-
-#: templates/config.html.twig:103
-msgid "Black"
 msgstr ""
 
 #: templates/config.html.twig:104
@@ -151,8 +139,4 @@ msgstr ""
 
 #: templates/config.html.twig:130
 msgid "Bottom right"
-msgstr ""
-
-#: templates/config.html.twig:131
-msgid "Position"
 msgstr ""

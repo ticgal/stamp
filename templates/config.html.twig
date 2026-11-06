@@ -37,7 +37,7 @@
 {% block config_fields %}
     {% set is_custom = config.environment == 'custom' %}
 
-    {{ fields.largeTitle(__('Environment', 'stamp'), 'ti ti-rubber-stamp', true) }}
+    {{ fields.largeTitle(__('Environment'), 'ti ti-rubber-stamp', true) }}
     <div class="col-12 mb-3 px-3">
         <p class="text-secondary mb-0">{{ __('Identify this GLPI environment for everyone, including on the login page.', 'stamp') }}</p>
     </div>
@@ -54,7 +54,7 @@
     }) }}
 
     <fieldset class="form-field row align-items-center col-12 glpi-full-width mb-2" data-testid="form-field-environment">
-        <legend class="col-form-label col-xxl-5 text-xxl-end">{{ __('Environment', 'stamp') }}</legend>
+        <legend class="col-form-label col-xxl-5 text-xxl-end">{{ __('Environment') }}</legend>
         <div class="col-xxl-7 field-container d-flex flex-wrap gap-3 align-items-center">
             {% for value, label in environments %}
                 <label class="form-check mb-0">
@@ -92,7 +92,7 @@
         field_class: 'col-12 col-lg-4',
         is_horizontal: false,
     }) }}
-    {{ fields.colorField('color', config.color, __('Color', 'stamp'), {
+    {{ fields.colorField('color', config.color, __('Color'), {
         id: 'stamp-color',
         field_class: 'col-12 col-lg-4',
         is_horizontal: false,
@@ -100,7 +100,7 @@
     {{ fields.dropdownArrayField('banner_text_color', config.banner_text_color, {
         'auto': __('Automatic contrast', 'stamp'),
         'white': __('White', 'stamp'),
-        'black': __('Black', 'stamp'),
+        'black': __('Black'),
     }, __('Banner text color', 'stamp'), {
         rand: '_stamp',
         field_class: 'col-12 col-lg-4',
@@ -128,7 +128,7 @@
         'top-right': __('Top right', 'stamp'),
         'bottom-left': __('Bottom left', 'stamp'),
         'bottom-right': __('Bottom right', 'stamp'),
-    }, __('Position', 'stamp'), {
+    }, __('Position'), {
         rand: '_stamp',
         field_class: 'col-12 col-md-6 col-xl-3',
             is_horizontal: false,

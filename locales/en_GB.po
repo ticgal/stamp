@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 18:05+0100\n"
-"PO-Revision-Date: 2026-11-06 18:05+0100\n"
+"POT-Creation-Date: 2026-11-06 18:11+0100\n"
+"PO-Revision-Date: 2026-11-06 18:11+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -37,34 +37,30 @@ msgstr "Development"
 msgid "Custom text"
 msgstr "Custom text"
 
-#: src/Config.php:66 src/Config.php:76
+#: src/Config.php:66 src/Config.php:78
 msgid "Invalid selection."
 msgstr "Invalid selection."
 
-#: src/Config.php:83
+#: src/Config.php:85
 msgid "Custom text must be at most 500 Unicode characters."
 msgstr "Custom text must be at most 500 Unicode characters."
 
-#: src/Config.php:87
+#: src/Config.php:89
 msgid "Enter custom text."
 msgstr "Enter custom text."
 
-#: src/Config.php:90
+#: src/Config.php:92
 msgid "Choose a valid color."
 msgstr "Choose a valid color."
 
-#: src/Config.php:95 src/Config.php:99
+#: src/Config.php:97 src/Config.php:101
 #, php-format
 msgid "Invalid value for %s."
 msgstr "Invalid value for %s."
 
-#: src/Config.php:123 src/Config.php:128
+#: src/Config.php:125 src/Config.php:130
 msgid "Custom environment"
 msgstr "Custom environment"
-
-#: templates/config.html.twig:40 templates/config.html.twig:57
-msgid "Environment"
-msgstr "Environment"
 
 #: templates/config.html.twig:42
 msgid ""
@@ -100,10 +96,6 @@ msgstr "Banner only"
 msgid "Watermark only"
 msgstr "Watermark only"
 
-#: templates/config.html.twig:95
-msgid "Color"
-msgstr "Color"
-
 #: templates/config.html.twig:101
 msgid "Automatic contrast"
 msgstr "Automatic contrast"
@@ -111,10 +103,6 @@ msgstr "Automatic contrast"
 #: templates/config.html.twig:102
 msgid "White"
 msgstr "White"
-
-#: templates/config.html.twig:103
-msgid "Black"
-msgstr "Black"
 
 #: templates/config.html.twig:104
 msgid "Banner text color"
@@ -155,7 +143,3 @@ msgstr "Bottom left"
 #: templates/config.html.twig:130
 msgid "Bottom right"
 msgstr "Bottom right"
-
-#: templates/config.html.twig:131
-msgid "Position"
-msgstr "Position"
