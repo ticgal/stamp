@@ -39,7 +39,7 @@ final class Config
     public static function defaults(): array
     {
         return [
-            'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
+            'enabled' => 1, 'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
             'color' => '#9a3412', 'opacity' => 15, 'size' => 64,
             'rotation' => -30, 'position' => 'center', 'banner_text_color' => 'auto',
         ];
@@ -55,9 +55,17 @@ final class Config
         ];
     }
 
-    public static function validate(array $input): array
+    /**
+     * @param array $input Submitted or stored values.
+     * @param array $saved Current settings; supplies custom text when the hidden field is not submitted.
+     */
+    public static function validate(array $input, array $saved = []): array
     {
         $result = self::defaults();
+        if (!in_array($input['enabled'] ?? null, [0, 1, '0', '1'], true)) {
+            throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
+        }
+        $result['enabled'] = (int) $input['enabled'];
         foreach ([
             'environment' => ['preproduction', 'testing', 'development', 'custom'],
             'mode' => ['both', 'banner', 'watermark'],
@@ -69,11 +77,13 @@ final class Config
             }
             $result[$name] = $input[$name];
         }
-        if (!isset($input['custom_text']) || !is_string($input['custom_text']) || !preg_match('//u', $input['custom_text']) || preg_match_all('/./us', $input['custom_text']) > 500) {
+        // The form disables the custom text input for presets, so keep the saved text when it is absent.
+        $customText = array_key_exists('custom_text', $input) ? $input['custom_text'] : (string) ($saved['custom_text'] ?? '');
+        if (!is_string($customText) || !preg_match('//u', $customText) || preg_match_all('/./us', $customText) > 500) {
             throw new \InvalidArgumentException(__('Custom text must be at most 500 Unicode characters.', 'stamp'));
         }
-        $result['custom_text'] = trim($input['custom_text']);
-        if ($result['environment'] === 'custom' && $result['custom_text'] === '') {
+        $result['custom_text'] = trim($customText);
+        if ($result['enabled'] === 1 && $result['environment'] === 'custom' && $result['custom_text'] === '') {
             throw new \InvalidArgumentException(__('Enter custom text.', 'stamp'));
         }
         if (!isset($input['color']) || !is_string($input['color']) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $input['color'])) {
@@ -102,7 +112,7 @@ final class Config
         }
     }
 
-    public static function text(array $config, string $entity = '', string $username = ''): string
+    public static function text(array $config, string $entity = '', string $username = '', string $url = ''): string
     {
         $environment = self::environments()[$config['environment']];
         if ($config['environment'] !== 'custom') {
@@ -113,6 +123,7 @@ final class Config
             '{environment}' => __('Custom environment', 'stamp'),
             '{entity}' => $entity,
             '{username}' => $username,
+            '{url}' => $url,
         ]);
         return trim($text) !== '' ? $text : __('Custom environment', 'stamp');
     }

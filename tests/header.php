@@ -55,4 +55,20 @@ $anonymous = json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERR
 check($anonymous['text'] === '<b></b> / ', 'Anonymous payload should omit entity and username');
 check(!str_contains(json_encode($anonymous, JSON_THROW_ON_ERROR), 'test-user'), 'Anonymous JSON must not leak identity');
 
+// {url} formatting drops scheme, route, query, fragment and trailing slash; it is empty without a request.
+check(Header::formatUrl('testing.example.com:8443', '/glpi') === 'testing.example.com:8443/glpi', 'URL should keep host, port and base path');
+check(Header::formatUrl('glpi.example.com', '') === 'glpi.example.com', 'Root install should have no trailing slash');
+check(Header::formatUrl('glpi.example.com', '/glpi/') === 'glpi.example.com/glpi', 'Base path slashes should be normalized');
+unset($_SERVER['REQUEST_URI']);
+check(Header::currentUrl() === '', 'URL should be empty outside an HTTP request');
+
+// Inactive: only the switch is published, so nothing renders and no identity or label leaks.
+Config::$values['plugin:stamp']['enabled'] = '0';
+foreach ([false, true] as $isAnonymous) {
+    $inactive = json_decode((string) new Header($isAnonymous), true, 512, JSON_THROW_ON_ERROR);
+    check($inactive === ['enabled' => false], 'Inactive payload should contain only the switch');
+}
+Config::$values['plugin:stamp']['enabled'] = '1';
+check(json_decode((string) new Header(false), true, 512, JSON_THROW_ON_ERROR)['enabled'] === true, 'Active payload should be flagged enabled');
+
 echo "Header checks passed\n";

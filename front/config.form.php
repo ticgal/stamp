@@ -45,7 +45,7 @@ $error = null;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     // GLPI 12 checks request origin in its controller listener before this runs.
     try {
-        $config = StampConfig::validate($_POST);
+        $config = StampConfig::validate($_POST, StampConfig::read());
         Config::setConfigurationValues('plugin:stamp', $config);
         Session::addMessageAfterRedirect(__('Settings saved.', 'stamp'));
         unset($_SESSION['plugin_stamp_form']);
@@ -59,7 +59,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 $safeInput[$key] = (string) $_POST[$key];
             }
         }
-        $config = array_replace(StampConfig::defaults(), $safeInput);
+        // Fields left out of the request (such as hidden custom text) keep their saved values.
+        $config = array_replace(StampConfig::read(), $safeInput);
         $_SESSION['plugin_stamp_form'] = ['config' => $config, 'error' => $error];
     }
 }

@@ -41,6 +41,10 @@ final class Header implements \Stringable
     public function __toString(): string
     {
         $config = Config::read();
+        if ($config['enabled'] !== 1) {
+            // Inactive: publish nothing but the switch, so no overlay or banner space is created.
+            return json_encode(['enabled' => false], JSON_THROW_ON_ERROR);
+        }
         $entityName = '';
         $username = '';
         if (!$this->anonymous && \Session::getLoginUserID()) {
@@ -50,8 +54,27 @@ final class Header implements \Stringable
             }
             $username = (string) ($_SESSION['glpiname'] ?? '');
         }
-        $config['text'] = Config::text($config, $entityName, $username);
+        $config['text'] = Config::text($config, $entityName, $username, self::currentUrl());
         unset($config['custom_text']);
+        $config['enabled'] = true;
         return json_encode($config, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
+    }
+
+    /** Host, non-default port and GLPI base path of the current HTTP request; empty outside a web request. */
+    public static function currentUrl(): string
+    {
+        /** @var \Glpi\Kernel\Kernel|null $kernel */
+        global $kernel;
+        if (!isset($_SERVER['REQUEST_URI']) || !is_object($kernel) || !method_exists($kernel, 'getMainRequest')) {
+            return '';
+        }
+        $request = $kernel->getMainRequest();
+        return $request === null ? '' : self::formatUrl($request->getHttpHost(), $request->getBasePath());
+    }
+
+    /** Joins host[:port] and base path without scheme, route, query, fragment or trailing slash. */
+    public static function formatUrl(string $httpHost, string $basePath): string
+    {
+        return rtrim($httpHost . '/' . trim($basePath, '/'), '/');
     }
 }
