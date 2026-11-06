@@ -10,22 +10,25 @@ if (!Plugin::isPluginActive('stamp')) {
 $config = PluginStampConfig::read();
 $error = null;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    // The GLPI request listener checks CSRF before this controller runs.
+    // GLPI 12 checks request origin in its controller listener before this runs.
     try {
         $config = PluginStampConfig::validate($_POST);
         Config::setConfigurationValues('plugin:stamp', $config);
         Session::addMessageAfterRedirect(__('Settings saved.', 'stamp'));
-        Html::redirect(Plugin::getWebDir('stamp') . '/front/config.form.php');
+        unset($_SESSION['plugin_stamp_form']);
+        Html::redirect(PluginStampSettings::getSettingsUrl());
     } catch (InvalidArgumentException $exception) {
         $error = $exception->getMessage();
+        // Keep ordinary scalar fields for correction; ignore arrays and restore missing values.
+        $safeInput = [];
+        foreach (array_keys(PluginStampConfig::defaults()) as $key) {
+            if (isset($_POST[$key]) && is_scalar($_POST[$key])) {
+                $safeInput[$key] = (string) $_POST[$key];
+            }
+        }
+        $config = array_replace(PluginStampConfig::defaults(), $safeInput);
+        $_SESSION['plugin_stamp_form'] = ['config' => $config, 'error' => $error];
     }
 }
 
-Html::header('Stamp', $_SERVER['PHP_SELF'], 'config', 'plugins');
-Glpi\Application\View\TemplateRenderer::getInstance()->display('@stamp/config.html.twig', [
-    'config' => $config,
-    'environments' => PluginStampConfig::environments(),
-    'error' => $error,
-    'action' => Plugin::getWebDir('stamp') . '/front/config.form.php',
-]);
-Html::footer();
+Html::redirect(PluginStampSettings::getSettingsUrl());

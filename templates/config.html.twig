@@ -4,7 +4,6 @@
     <p>{{ __('Identify this GLPI environment for everyone, including on the login page.', 'stamp') }}</p>
     {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
     <form method="post" action="{{ action }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <fieldset class="mb-3">
         <legend>{{ __('Environment', 'stamp') }}</legend>
         {% for value, label in environments %}
@@ -16,8 +15,8 @@
       </fieldset>
       <div class="mb-3">
         <label class="form-label" for="stamp-text">{{ __('Custom text', 'stamp') }}</label>
-        <input class="form-control" id="stamp-text" name="custom_text" value="{{ config.custom_text }}" maxlength="500" aria-describedby="stamp-text-help">
-        <div class="form-text" id="stamp-text-help">{{ __('Used when Custom text is selected. Plain text only. Placeholders: {entity}, {username}, {environment}. On the login page, entity and username are empty; environment resolves to Custom.', 'stamp') }}</div>
+        <input class="form-control" id="stamp-text" name="custom_text" value="{{ config.custom_text }}" maxlength="1000" aria-describedby="stamp-text-help">
+        <div class="form-text" id="stamp-text-help">{{ __('Used when Custom text is selected (up to 500 Unicode code points). Plain text only. Placeholders: {entity}, {username}, {environment}. Environment resolves to “Custom environment”; an empty expansion uses the same label.', 'stamp') }}</div>
       </div>
       <div class="mb-3">
         <label class="form-label" for="stamp-mode">{{ __('Display', 'stamp') }}</label>
@@ -30,6 +29,14 @@
       <div class="mb-3">
         <label class="form-label" for="stamp-color">{{ __('Color', 'stamp') }}</label>
         <input class="form-control form-control-color" type="color" id="stamp-color" name="color" value="{{ config.color }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="stamp-banner-text-color">{{ __('Banner text color', 'stamp') }}</label>
+        <select class="form-select" id="stamp-banner-text-color" name="banner_text_color">
+          {% for value, label in {'auto': __('Automatic contrast', 'stamp'), 'white': __('White', 'stamp'), 'black': __('Black', 'stamp')} %}
+            <option value="{{ value }}" {% if config.banner_text_color == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
       </div>
       <fieldset>
         <legend>{{ __('Watermark appearance', 'stamp') }}</legend>
