@@ -1,9 +1,35 @@
 <?php
 
 /**
+ * -------------------------------------------------------------------------
+ * Stamp plugin for GLPI
+ * Copyright (C) 2025 by the TICGAL Team.
+ * https://www.tic.gal
+ * -------------------------------------------------------------------------
+ * LICENSE
+ * This file is part of the Stamp plugin.
+ * Stamp plugin is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ * Stamp plugin is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * You should have received a copy of the GNU General Public License
+ * along with Stamp. If not, see <http://www.gnu.org/licenses/>.
+ * -------------------------------------------------------------------------
+ * @package   stamp
+ * @author    the TICGAL team
+ * @copyright Copyright (c) 2025 TICGAL team
+ * @license   AGPL License 3.0 or (at your option) any later version
+ *            http://www.gnu.org/licenses/agpl-3.0-standalone.html
+ * @link      https://www.tic.gal
+ * @since     2025
+ * -------------------------------------------------------------------------
  */
 
-namespace GlpiPlugin\Zzglpixx;
+namespace GlpiPlugin\Stamp;
 
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
@@ -55,9 +81,9 @@ class Profile extends CoreProfile
         return [
             [
                 'rights'    => self::getStandardCRUD(),
-                'label'     => __('0GLPIXO', '0GLPIxx'),
+                'label'     => __('Stamp', 'stamp'),
                 'itemtype'  => Config::class,
-                'field'     => 'plugin_0GLPIxx_config',
+                'field'     => 'plugin_stamp_config',
             ],
         ];
     }
@@ -82,10 +108,10 @@ class Profile extends CoreProfile
      */
     public static function displayProfileForm(CoreProfile $profile): bool
     {
-        TemplateRenderer::getInstance()->display('@0GLPIxx/pages/profile.html.twig', [
+        TemplateRenderer::getInstance()->display('@stamp/pages/profile.html.twig', [
             'item'            => $profile,
             'rights'          => (new self())->getAllRights(),
-            'title'           => '0GLPIXO',
+            'title'           => 'Stamp',
             'rights_editable' => Session::haveRight(self::$rightname, UPDATE),
         ]);
 

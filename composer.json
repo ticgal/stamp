@@ -17,7 +17,7 @@
     },
     "autoload": {
         "psr-4": {
-            "GlpiPlugin\\Zzglpixx\\": "src/",
+            "GlpiPlugin\\Stamp\\": "src/",
             "CustomPHPStanRules\\": "tools/phpstan/rules/"
         }
     },

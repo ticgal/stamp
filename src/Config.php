@@ -1,16 +1,42 @@
 <?php
 
 /**
+ * -------------------------------------------------------------------------
+ * Stamp plugin for GLPI
+ * Copyright (C) 2025 by the TICGAL Team.
+ * https://www.tic.gal
+ * -------------------------------------------------------------------------
+ * LICENSE
+ * This file is part of the Stamp plugin.
+ * Stamp plugin is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ * Stamp plugin is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * You should have received a copy of the GNU General Public License
+ * along with Stamp. If not, see <http://www.gnu.org/licenses/>.
+ * -------------------------------------------------------------------------
+ * @package   stamp
+ * @author    the TICGAL team
+ * @copyright Copyright (c) 2025 TICGAL team
+ * @license   AGPL License 3.0 or (at your option) any later version
+ *            http://www.gnu.org/licenses/agpl-3.0-standalone.html
+ * @link      https://www.tic.gal
+ * @since     2025
+ * -------------------------------------------------------------------------
  */
 
-namespace GlpiPlugin\Zzglpixx;
+namespace GlpiPlugin\Stamp;
 
 use CommonDBTM;
 use CommonGLPI;
 use Config as CoreConfig;
 use Glpi\Application\View\TemplateRenderer;
 use GLPIKey;
-use GlpiPlugin\Zzglpixx\Traits\InstallableTable;
+use GlpiPlugin\Stamp\Traits\InstallableTable;
 use Log;
 use Migration;
 use Session;
@@ -41,7 +67,7 @@ class Config extends CommonDBTM
      */
     public static function getTypeName($nb = 0): string
     {
-        return '0GLPIXO';
+        return 'Stamp';
     }
 
     /**
@@ -140,7 +166,7 @@ class Config extends CommonDBTM
     public static function showFormConfig(): bool
     {
         $config = self::getInstance();
-        $template = "@0GLPIxx/pages/config.html.twig";
+        $template = "@stamp/pages/config.html.twig";
         TemplateRenderer::getInstance()->display($template, [
             'item' => $config,
         ]);
@@ -172,7 +198,7 @@ class Config extends CommonDBTM
         // * Remove this line when the plugin is ready
         Session::addMessageAfterRedirect(
             sprintf(
-                __('Plugin 0GLPIXO: %s not configured', '0GLPIxx'),
+                __('Plugin Stamp: %s not configured', 'stamp'),
                 self::getTable(),
             ),
             false,

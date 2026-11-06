@@ -1,4 +1,4 @@
-# Changelog for 0GLPIXO
+# Changelog for Stamp
 
 All notable changes to this project will be documented in this file.
 

@@ -1,11 +1,11 @@
-# 0GLPIXO
+# Stamp
 GLPI Plugin
 
-![Version](https://img.shields.io/github/v/release/TICGAL-Dev/0GLPIxx)
-![License](https://img.shields.io/github/license/TICGAL-Dev/0GLPIxx)
-![Issues](https://img.shields.io/github/issues/TICGAL-Dev/0GLPIxx)
-![Pull Requests](https://img.shields.io/github/issues-pr/TICGAL-Dev/0GLPIxx)
-![Last Commit](https://img.shields.io/github/last-commit/TICGAL-Dev/0GLPIxx)
+![Version](https://img.shields.io/github/v/release/TICGAL-Dev/stamp)
+![License](https://img.shields.io/github/license/TICGAL-Dev/stamp)
+![Issues](https://img.shields.io/github/issues/TICGAL-Dev/stamp)
+![Pull Requests](https://img.shields.io/github/issues-pr/TICGAL-Dev/stamp)
+![Last Commit](https://img.shields.io/github/last-commit/TICGAL-Dev/stamp)
 ![Project Status](https://img.shields.io/badge/status-active-brightgreen)
 
 ## Features
@@ -18,14 +18,6 @@ GLPI Plugin
 
 ---
 
-<!-- bootstrap-note:start -->
-> **Just created a repository from this template?** Start with
-> [`GETTING_STARTED.md`](GETTING_STARTED.md): the step-by-step roadmap, including
-> the right order (create the branch **before** renaming).
-> For the day-to-day, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
-
----
-<!-- bootstrap-note:end -->
 
 
 ## Starting from this template
