@@ -24,22 +24,25 @@ final class Entity
         return true;
     }
 }
-require_once __DIR__ . '/../inc/config.class.php';
-require_once __DIR__ . '/../inc/header.class.php';
+require_once __DIR__ . '/../src/Config.php';
+require_once __DIR__ . '/../src/Header.php';
+
+use GlpiPlugin\Stamp\Config as StampConfig;
+use GlpiPlugin\Stamp\Header;
 
 function check(bool $condition, string $message): void
 {
     if (!$condition) { throw new RuntimeException($message); }
 }
 
-Config::$values['plugin:stamp'] = array_replace(PluginStampConfig::defaults(), [
+Config::$values['plugin:stamp'] = array_replace(StampConfig::defaults(), [
     'environment' => 'custom',
     'custom_text' => '<b>{entity}</b> / {username}',
 ]);
 $_SESSION['glpiname'] = 'test-user';
 Session::$userId = 7;
 Session::$entityId = 1;
-$header = new PluginStampHeader(false);
+$header = new Header(false);
 // Resolve the session/entity lazily, at serialization time.
 Session::$entityId = 2;
 $payload = json_decode((string) $header, true, 512, JSON_THROW_ON_ERROR);
@@ -48,7 +51,7 @@ check(!array_key_exists('custom_text', $payload), 'Header payload should omit th
 check(json_encode($payload, JSON_THROW_ON_ERROR) !== false, 'Header payload should be JSON serializable plain text');
 
 // Anonymous context must not expose session identity even when a session is present.
-$anonymous = json_decode((string) new PluginStampHeader(true), true, 512, JSON_THROW_ON_ERROR);
+$anonymous = json_decode((string) new Header(true), true, 512, JSON_THROW_ON_ERROR);
 check($anonymous['text'] === '<b></b> / ', 'Anonymous payload should omit entity and username');
 check(!str_contains(json_encode($anonymous, JSON_THROW_ON_ERROR), 'test-user'), 'Anonymous JSON must not leak identity');
 

@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
+namespace GlpiPlugin\Stamp;
+
 /** Instance-wide settings. Labels are plain text, never HTML. */
-final class PluginStampConfig
+final class Config
 {
     public static function defaults(): array
     {
@@ -33,28 +35,28 @@ final class PluginStampConfig
             'position' => ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
         ] as $name => $allowed) {
             if (!isset($input[$name]) || !is_string($input[$name]) || !in_array($input[$name], $allowed, true)) {
-                throw new InvalidArgumentException(__('Invalid selection.', 'stamp'));
+                throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
             }
             $result[$name] = $input[$name];
         }
         if (!isset($input['custom_text']) || !is_string($input['custom_text']) || !preg_match('//u', $input['custom_text']) || preg_match_all('/./us', $input['custom_text']) > 500) {
-            throw new InvalidArgumentException(__('Custom text must be at most 500 Unicode characters.', 'stamp'));
+            throw new \InvalidArgumentException(__('Custom text must be at most 500 Unicode characters.', 'stamp'));
         }
         $result['custom_text'] = trim($input['custom_text']);
         if ($result['environment'] === 'custom' && $result['custom_text'] === '') {
-            throw new InvalidArgumentException(__('Enter custom text.', 'stamp'));
+            throw new \InvalidArgumentException(__('Enter custom text.', 'stamp'));
         }
         if (!isset($input['color']) || !is_string($input['color']) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $input['color'])) {
-            throw new InvalidArgumentException(__('Choose a valid color.', 'stamp'));
+            throw new \InvalidArgumentException(__('Choose a valid color.', 'stamp'));
         }
         $result['color'] = $input['color'];
         foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $name => [$min, $max]) {
             if (!is_int($input[$name] ?? null) && !is_string($input[$name] ?? null)) {
-                throw new InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
+                throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
             }
             $value = filter_var($input[$name] ?? null, FILTER_VALIDATE_INT);
             if ($value === false || $value < $min || $value > $max) {
-                throw new InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
+                throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
             }
             $result[$name] = $value;
         }
@@ -64,8 +66,8 @@ final class PluginStampConfig
     public static function read(): array
     {
         try {
-            return self::validate(Config::getConfigurationValues('plugin:stamp') + self::defaults());
-        } catch (InvalidArgumentException) {
+            return self::validate(\Config::getConfigurationValues('plugin:stamp') + self::defaults());
+        } catch (\InvalidArgumentException) {
             return self::defaults();
         }
     }
