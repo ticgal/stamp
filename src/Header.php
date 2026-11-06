@@ -65,11 +65,12 @@ final class Header implements \Stringable
     {
         /** @var \Glpi\Kernel\Kernel|null $kernel */
         global $kernel;
-        if (!isset($_SERVER['REQUEST_URI']) || !is_object($kernel) || !method_exists($kernel, 'getMainRequest')) {
+        // Outside a web request GLPI builds a request from globals, so only trust it when REQUEST_URI is set.
+        if (!isset($_SERVER['REQUEST_URI']) || !$kernel instanceof \Glpi\Kernel\Kernel) {
             return '';
         }
         $request = $kernel->getMainRequest();
-        return $request === null ? '' : self::formatUrl($request->getHttpHost(), $request->getBasePath());
+        return self::formatUrl($request->getHttpHost(), $request->getBasePath());
     }
 
     /** Joins host[:port] and base path without scheme, route, query, fragment or trailing slash. */
