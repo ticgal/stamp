@@ -113,7 +113,7 @@
     {% for name, field in {
         'opacity': {label: __('Opacity (%)', 'stamp'), min: 5, max: 50},
         'size': {label: __('Font size (px)', 'stamp'), min: 20, max: 120},
-        'rotation': {label: __('Rotation (degrees)', 'stamp'), min: -60, max: 60},
+        'rotation': {label: __('Rotation (degrees)', 'stamp'), min: -90, max: 90},
     } %}
         {{ fields.numberField(name, attribute(config, name), field.label, {
             id: 'stamp-' ~ name,

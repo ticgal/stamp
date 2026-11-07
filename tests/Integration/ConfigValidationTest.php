@@ -106,7 +106,7 @@ final class ConfigValidationTest extends StampTestCase
         foreach (['#000000', '#ffffff', '#9a3412', '#ABCDEF'] as $v) {
             yield "color $v" => ['color', $v, $v];
         }
-        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $field => [$low, $high]) {
+        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-90, 90]] as $field => [$low, $high]) {
             yield "$field low" => [$field, (string) $low, $low];
             yield "$field high" => [$field, (string) $high, $high];
         }
@@ -133,7 +133,7 @@ final class ConfigValidationTest extends StampTestCase
         foreach (['000000', '#12345', '#1234567', 'red', "#123456\n", 'url(javascript:x)', [], true] as $i => $bad) {
             yield "color #$i" => [['color' => $bad]];
         }
-        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $field => [$low, $high]) {
+        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-90, 90]] as $field => [$low, $high]) {
             foreach ([$low - 1, $high + 1, '1.5', [], true, null] as $i => $bad) {
                 yield "$field #$i" => [[$field => $bad]];
             }
