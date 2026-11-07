@@ -88,13 +88,13 @@ final class SettingsRightsTest extends StampTestCase
     {
         $_SESSION['plugin_stamp_form'] = [
             'config' => ['custom_text' => 'Unsaved <draft>'] + \GlpiPlugin\Stamp\Config::read(),
-            'error' => 'Invalid value for opacity.',
+            'error' => 'At least one field has an incorrect value',
         ];
         $html = $this->renderTab();
-        $this->assertStringContainsString('Invalid value for opacity.', $html);
+        $this->assertStringContainsString('At least one field has an incorrect value', $html);
         $this->assertStringContainsString('Unsaved &lt;draft&gt;', $html);
         $this->assertArrayNotHasKey('plugin_stamp_form', $_SESSION);
-        $this->assertStringNotContainsString('Invalid value for opacity.', $this->renderTab());
+        $this->assertStringNotContainsString('At least one field has an incorrect value', $this->renderTab());
     }
 
     /** Security audit 05 SEV-01: the save endpoint must require re-authentication like core's settings save. */

@@ -1,0 +1,142 @@
+# stamp Glpi Plugin.
+# Copyright (C) 2026 TICGAL
+# Stamp plugin translations.
+# TICGAL, 2026
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Stamp\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-07 01:29+0100\n"
+"PO-Revision-Date: 2026-11-07 01:27+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: front/config.form.php:53
+msgid "Settings saved."
+msgstr "Configuración guardada."
+
+#: src/Config.php:52
+msgid "Preproduction"
+msgstr "Preproducción"
+
+#: src/Config.php:53
+msgid "Testing"
+msgstr "Pruebas"
+
+#: src/Config.php:54
+msgid "Development"
+msgstr "Desarrollo"
+
+#: src/Config.php:55 src/Config.php:151 src/Config.php:156
+msgid "Custom"
+msgstr "Personalizado"
+
+#: src/Config.php:109
+msgid "Custom text must be at most 500 Unicode characters."
+msgstr "El texto personalizado no puede superar los 500 caracteres Unicode."
+
+#: src/Config.php:113
+msgid "Enter custom text."
+msgstr "Introduzca un texto personalizado."
+
+#: src/Config.php:118
+msgid "Choose a valid color."
+msgstr "Elija un color válido."
+
+#: templates/config.html.twig:50
+msgid "When inactive, no banner or watermark is shown. Settings are kept."
+msgstr "Mientras está inactivo no se muestra ningún banner ni marca de agua. La configuración se conserva."
+
+#: templates/config.html.twig:71
+msgid "Text"
+msgstr "Texto"
+
+#: templates/config.html.twig:78
+msgid "Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}."
+msgstr "Hasta 500 caracteres, mostrados como texto sin formato. Marcadores: {entity}, {username}, {url}, {environment}."
+
+#: templates/config.html.twig:81
+msgid "Stamp color"
+msgstr "Color del sello"
+
+#: templates/config.html.twig:88
+msgid "Display"
+msgstr "Visualización"
+
+#: templates/config.html.twig:89
+msgid "Show on login"
+msgstr "Mostrar en el inicio de sesión"
+
+#: templates/config.html.twig:91
+msgid "Also show the stamp on the login and password-reset pages."
+msgstr "Mostrar también el sello en las páginas de inicio de sesión y de restablecimiento de contraseña."
+
+#: templates/config.html.twig:94
+msgid "Banner and watermark"
+msgstr "Banner y marca de agua"
+
+#: templates/config.html.twig:95
+msgid "Banner only"
+msgstr "Solo banner"
+
+#: templates/config.html.twig:96
+msgid "Watermark only"
+msgstr "Solo marca de agua"
+
+#: templates/config.html.twig:97
+msgid "Show as"
+msgstr "Mostrar como"
+
+#: templates/config.html.twig:101
+msgid "Automatic"
+msgstr "Automático"
+
+#: templates/config.html.twig:102
+msgid "White"
+msgstr "Blanco"
+
+#: templates/config.html.twig:104
+msgid "Banner text color"
+msgstr "Color del texto del banner"
+
+#: templates/config.html.twig:108
+msgid "Watermark"
+msgstr "Marca de agua"
+
+#: templates/config.html.twig:110
+msgid "Opacity (%)"
+msgstr "Opacidad (%)"
+
+#: templates/config.html.twig:111
+msgid "Font size (px)"
+msgstr "Tamaño de letra (px)"
+
+#: templates/config.html.twig:112
+msgid "Rotation (degrees)"
+msgstr "Rotación (grados)"
+
+#: templates/config.html.twig:122
+msgid "Center"
+msgstr "Centro"
+
+#: templates/config.html.twig:123
+msgid "Top left"
+msgstr "Arriba a la izquierda"
+
+#: templates/config.html.twig:124
+msgid "Top right"
+msgstr "Arriba a la derecha"
+
+#: templates/config.html.twig:125
+msgid "Bottom left"
+msgstr "Abajo a la izquierda"
+
+#: templates/config.html.twig:126
+msgid "Bottom right"
+msgstr "Abajo a la derecha"

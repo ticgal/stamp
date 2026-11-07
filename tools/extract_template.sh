@@ -31,12 +31,12 @@ echo Searching PHP files...
 # Only the plugin's own runtime code: dependencies, tooling and tests are not translated.
 SOURCE_FILTER=(-not -path "./vendor/*" -not -path "./node_modules/*" -not -path "./tools/*" -not -path "./tests/*" -not -path "./.git/*")
 xgettext $(find . -type f -name "*.php" "${SOURCE_FILTER[@]}") -o $LOCALES/$POTFILE -L PHP --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
-    --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICGAL" >/dev/null 2>&1
+    --keyword=__:1,2t --keyword=__s:1,2t --keyword=_x:1c,2,3t --keyword=_sx:1c,2,3t --keyword=_n:1,2,4t --keyword=_sn:1,2,4t -d $PLUGINNAME --copyright-holder "TICGAL" >/dev/null 2>&1
 
 echo Searching JS files...
 # Append locales from JavaScript
 xgettext $(find . -type f -name "*.js" "${SOURCE_FILTER[@]}") -o $LOCALES/$POTFILE -L JavaScript --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
-    --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICGAL" >/dev/null 2>&1
+    --keyword=__:1,2t --keyword=__s:1,2t --keyword=_x:1c,2,3t --keyword=_sx:1c,2,3t --keyword=_n:1,2,4t --keyword=_sn:1,2,4t -d $PLUGINNAME --copyright-holder "TICGAL" >/dev/null 2>&1
 
 echo Searching TWIG files...
 # Append locales from Twig templates
@@ -46,7 +46,7 @@ for file in $(find ./templates -type f -name "*.twig"); do
     contents=$(cat $file | sed -r "s|\{\{\s*([a-z0-9_]+\(.*\))\s*\}\}|<?php \1; ?>|gi")
     # Strings can also sit in {% set %} / {% for %} tags, so expose both {{ }} and {% %} to the PHP lexer.
     cat $file | perl -0pe "s/\{\{(.*?)\}\}/<?php \1; ?>/gism; s/\{%(.*?)%\}/<?php \1; ?>/gism" | xgettext - -o $LOCALES/$POTFILE -L PHP --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
-        --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICGAL"
+        --keyword=__:1,2t --keyword=__s:1,2t --keyword=_x:1c,2,3t --keyword=_sx:1c,2,3t --keyword=_n:1,2,4t --keyword=_sn:1,2,4t -d $PLUGINNAME --copyright-holder "TICGAL"
     sed -i -r "s|standard input:([0-9]+)|$(echo $file | sed "s|./||"):\1|g" $LOCALES/$POTFILE
 done
 

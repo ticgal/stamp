@@ -5,6 +5,7 @@
 
 ### Features
 
+- Stamp is now available in Galician, Spanish, French and Portuguese.
 - The README now credits Olivier Moron's Watermark plugin as Stamp's inspiration and explains how Stamp's approach differs.
 - New installations start with Stamp turned off, so nothing appears until an administrator activates it.
 - While Stamp is turned off, its other settings are greyed out and keep their saved values.
@@ -27,6 +28,7 @@
 
 ### Bugs
 
+- Invalid settings now show GLPI's standard error message in your language instead of an untranslated field name.
 - Saving Stamp settings now asks you to confirm your identity, like GLPI's own settings.
 - With Show on login off, logged-out visitors no longer see the stamp on error pages or the public FAQ.
 - Keep the watermark above tabs, panels, and dialogs while allowing clicks through it.
