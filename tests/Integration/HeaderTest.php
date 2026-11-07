@@ -46,7 +46,7 @@ final class HeaderTest extends StampTestCase
 
     private function storeCustom(string $text, array $extra = []): void
     {
-        $this->store(array_replace(self::activeDefaults(), ['environment' => 'custom', 'custom_text' => $text], $extra));
+        $this->store(self::input(array_replace(['environment' => 'custom', 'custom_text' => $text], $extra)));
     }
 
     public function testLoggedInPayloadExpandsEntityAndUsername(): void
@@ -91,14 +91,14 @@ final class HeaderTest extends StampTestCase
 
     public function testInactivePublishesOnlyTheSwitch(): void
     {
-        $this->store(['enabled' => 0] + self::activeDefaults());
+        $this->store(self::input(['enabled' => 0]));
         $this->assertSame(['enabled' => false], $this->payload(false));
         $this->assertSame(['enabled' => false], $this->payload(true));
     }
 
     public function testShowOnLoginOffHidesAnonymousPagesOnly(): void
     {
-        $this->store(['show_on_login' => 0] + self::activeDefaults());
+        $this->store(self::input(['show_on_login' => 0]));
         $this->assertSame(['enabled' => false], $this->payload(true));
         $this->assertTrue($this->payload(false)['enabled']);
     }
@@ -117,7 +117,7 @@ final class HeaderTest extends StampTestCase
 
     public function testPresetPublishesItsFixedColor(): void
     {
-        $this->store(['environment' => 'testing', 'color' => '#123456'] + self::activeDefaults());
+        $this->store(self::input(['environment' => 'testing', 'color' => '#123456']));
         $this->assertSame('#ffa500', $this->payload(false)['color']);
         $this->storeCustom('QA', ['color' => '#123456']);
         $this->assertSame('#123456', $this->payload(false)['color']);

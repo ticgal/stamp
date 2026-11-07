@@ -63,16 +63,10 @@ abstract class StampTestCase extends TestCase
         parent::tearDown();
     }
 
-    /** The defaults with Stamp turned on (a fresh install starts inactive). */
-    protected static function activeDefaults(): array
-    {
-        return ['enabled' => 1] + Config::defaults();
-    }
-
-    /** A complete, valid form submission (Stamp active) with the given overrides. */
+    /** A complete, valid form submission with Stamp active (a fresh install starts inactive), plus the overrides. */
     protected static function input(array $override = []): array
     {
-        return array_replace(self::activeDefaults(), $override);
+        return array_replace(Config::defaults(), ['enabled' => 1], $override);
     }
 
     /** Replace the stored settings with exactly these keys. */

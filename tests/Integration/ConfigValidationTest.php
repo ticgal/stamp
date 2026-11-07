@@ -78,8 +78,8 @@ final class ConfigValidationTest extends StampTestCase
     {
         // While inactive the form disables every other field, so the browser submits only `enabled`.
         $saved = self::input(['environment' => 'custom', 'custom_text' => 'Kept', 'color' => '#abcdef', 'mode' => 'banner', 'opacity' => 20, 'show_on_login' => 0]);
-        $config = Config::validate(['enabled' => '0'], Config::validate($saved));
-        $this->assertSame(['enabled' => 0] + Config::validate($saved), $config);
+        $config = Config::validate(['enabled' => '0'], $saved);
+        $this->assertSame(['enabled' => 0] + $saved, $config);
     }
 
     public function testInactiveSaveStillChecksSubmittedValues(): void

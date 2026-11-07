@@ -78,7 +78,6 @@ final class Config
      */
     public static function validate(array $input, array $saved = []): array
     {
-        // Choices and bounds are enforced by the form, so a failure here means a tampered request: core's generic message is enough.
         $result = self::defaults();
         // An inactive form disables every other field, so only `enabled` is submitted: keep the saved values.
         if (in_array($input['enabled'] ?? null, [0, '0'], true)) {
@@ -86,7 +85,7 @@ final class Config
         }
         foreach (['enabled', 'show_on_login'] as $name) {
             if (!in_array($input[$name] ?? null, [0, 1, '0', '1'], true)) {
-                throw new \InvalidArgumentException(__('At least one field has an incorrect value'));
+                throw self::invalid();
             }
             $result[$name] = (int) $input[$name];
         }
@@ -99,7 +98,7 @@ final class Config
             ] as $name => $allowed
         ) {
             if (!isset($input[$name]) || !is_string($input[$name]) || !in_array($input[$name], $allowed, true)) {
-                throw new \InvalidArgumentException(__('At least one field has an incorrect value'));
+                throw self::invalid();
             }
             $result[$name] = $input[$name];
         }
@@ -120,15 +119,21 @@ final class Config
         $result['color'] = $color;
         foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $name => [$min, $max]) {
             if (!is_int($input[$name] ?? null) && !is_string($input[$name] ?? null)) {
-                throw new \InvalidArgumentException(__('At least one field has an incorrect value'));
+                throw self::invalid();
             }
             $value = filter_var($input[$name] ?? null, FILTER_VALIDATE_INT);
             if ($value === false || $value < $min || $value > $max) {
-                throw new \InvalidArgumentException(__('At least one field has an incorrect value'));
+                throw self::invalid();
             }
             $result[$name] = $value;
         }
         return $result;
+    }
+
+    /** Choices and bounds are enforced by the form, so this follows a tampered request: core's generic message is enough. */
+    private static function invalid(): \InvalidArgumentException
+    {
+        return new \InvalidArgumentException(__('At least one field has an incorrect value'));
     }
 
     public static function read(): array

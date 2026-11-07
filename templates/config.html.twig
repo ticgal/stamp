@@ -50,7 +50,8 @@
         helper: __('When inactive, no banner or watermark is shown. Settings are kept.', 'stamp'),
     }) }}
 
-    <fieldset class="form-field row align-items-center col-12 glpi-full-width mb-2" data-testid="form-field-environment">
+    {# data-stamp-setting marks every setting except Active: stamp.js disables them while inactive. #}
+    <fieldset class="form-field row align-items-center col-12 glpi-full-width mb-2" data-testid="form-field-environment" data-stamp-setting="true">
         <legend class="col-form-label col-xxl-5 text-xxl-end">{{ __('Environment') }}</legend>
         <div class="col-xxl-7 field-container d-flex flex-wrap gap-3 align-items-center">
             {% for value, label in environments %}
@@ -74,7 +75,7 @@
         required: config.enabled and is_custom,
         disabled: not is_custom,
         add_field_class: is_custom ? '' : 'd-none',
-        add_field_attribs: {'data-stamp-custom-field': 'true'},
+        add_field_attribs: {'data-stamp-custom-field': 'true', 'data-stamp-setting': 'true'},
         helper: __('Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}.', 'stamp'),
     }) }}
     {# Presets use fixed colors; the picker only applies to Custom. A disabled input is not submitted. #}
@@ -82,12 +83,13 @@
         id: 'stamp-color',
         disabled: not is_custom,
         add_field_class: is_custom ? '' : 'd-none',
-        add_field_attribs: {'data-stamp-custom-field': 'true'},
+        add_field_attribs: {'data-stamp-custom-field': 'true', 'data-stamp-setting': 'true'},
     }) }}
 
     {{ fields.largeTitle(__('Display', 'stamp'), 'ti ti-layout-navbar') }}
     {{ fields.sliderField('show_on_login', config.show_on_login, __('Show on login', 'stamp'), {
         id: 'stamp-show-on-login',
+        add_field_attribs: {'data-stamp-setting': 'true'},
         helper: __('Also show the stamp on the login and password-reset pages.', 'stamp'),
     }) }}
     {{ fields.dropdownArrayField('mode', config.mode, {
@@ -96,6 +98,7 @@
         'watermark': __('Watermark only', 'stamp'),
     }, __('Show as', 'stamp'), {
         rand: '_stamp',
+        add_field_attribs: {'data-stamp-setting': 'true'},
     }) }}
     {{ fields.dropdownArrayField('banner_text_color', config.banner_text_color, {
         'auto': __('Automatic', 'stamp'),
@@ -103,6 +106,7 @@
         'black': __('Black'),
     }, __('Banner text color', 'stamp'), {
         rand: '_stamp',
+        add_field_attribs: {'data-stamp-setting': 'true'},
     }) }}
 
     {{ fields.largeTitle(__('Watermark', 'stamp'), 'ti ti-droplet') }}
@@ -116,6 +120,7 @@
             min: field.min,
             max: field.max,
             required: true,
+            add_field_attribs: {'data-stamp-setting': 'true'},
         }) }}
     {% endfor %}
     {{ fields.dropdownArrayField('position', config.position, {
@@ -126,5 +131,6 @@
         'bottom-right': __('Bottom right', 'stamp'),
     }, __('Position'), {
         rand: '_stamp',
+        add_field_attribs: {'data-stamp-setting': 'true'},
     }) }}
 {% endblock %}
