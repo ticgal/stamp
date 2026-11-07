@@ -2,7 +2,7 @@
 
 Stamp identifies a GLPI 12 instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Requires GLPI 12.0.x. Version 0.3.0 is currently unreleased.
 
-Stamp is inspired by [Olivier Moron](https://plugins.glpi-project.org/#/author/39/plugins)'s [Watermark](https://github.com/tomolimo/watermark) plugin, which marks GLPI pages so production, testing and development instances can't be confused. Watermark no longer appears to be maintained, so we wrote Stamp from scratch: a small feature that matters when you look after dozens, or even hundreds, of GLPI instances.
+Stamp is inspired by [Olivier Moron](https://plugins.glpi-project.org/#/author/39/plugins)'s [Watermark](https://github.com/tomolimo/watermark) plugin, which shows a watermark text over GLPI pages so instances such as GLPI Prod, GLPI Test and GLPI Dev can't be confused; it targets profiles that can update GLPI's configuration, with an option to force it for everyone. Watermark no longer appears to be maintained, so we wrote Stamp from scratch: a small feature that matters when you look after dozens, or even hundreds, of GLPI instances. Stamp always shows its label to every user, and adds a banner, preset environments and the login page.
 
 Extract the package into GLPI's `plugins` directory, so that `plugins/stamp/setup.php` exists. Install and activate **Stamp** in **Setup → Plugins**, then open **Setup → General → Stamp**. The plugin’s Configure link also opens this settings tab. GLPI may ask you to confirm your identity before entering general settings. Only users with permission to update GLPI's general configuration can change settings.
 
