@@ -33,6 +33,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Stamp\Tests\Integration;
 
+use GlpiPlugin\Stamp\Config;
 use GlpiPlugin\Stamp\Header;
 
 /** The JSON payload published in the page header (meta stamp-config). */
@@ -79,6 +80,13 @@ final class HeaderTest extends StampTestCase
         $payload = $this->payload(true);
         $this->assertSame('<b></b> / ', $payload['text']);
         $this->assertStringNotContainsString('glpi', json_encode($payload, JSON_THROW_ON_ERROR));
+    }
+
+    public function testFreshInstallDefaultsPublishNothing(): void
+    {
+        $this->store(Config::defaults());
+        $this->assertSame(['enabled' => false], $this->payload(false));
+        $this->assertSame(['enabled' => false], $this->payload(true));
     }
 
     public function testInactivePublishesOnlyTheSwitch(): void
