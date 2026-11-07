@@ -73,6 +73,7 @@ final class Header implements \Stringable
         if (!isset($_SERVER['REQUEST_URI']) || !$kernel instanceof \Glpi\Kernel\Kernel) {
             return '';
         }
+        // Kernel::getMainRequest() exists from GLPI 11.0.9, hence the declared minimum.
         $request = $kernel->getMainRequest();
         return self::formatUrl($request->getHttpHost(), $request->getBasePath());
     }
