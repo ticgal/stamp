@@ -5,6 +5,7 @@
 
 ### Features
 
+- The README now credits Olivier Moron's Watermark plugin as Stamp's inspiration and explains how Stamp's approach differs.
 - New installations start with Stamp turned off, so nothing appears until an administrator activates it.
 - While Stamp is turned off, its other settings are greyed out and keep their saved values.
 - Choose whether the stamp also appears on the login and password pages.
