@@ -28,13 +28,15 @@ rm -f $LOCALES/$POTFILE && touch $LOCALES/$POTFILE >/dev/null
 
 echo Searching PHP files...
 # Append locales from PHP
-xgettext $(find -type f -name "*.php") -o $LOCALES/$POTFILE -L PHP --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
-    --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICgal" >/dev/null 2>&1
+# Only the plugin's own runtime code: dependencies, tooling and tests are not translated.
+SOURCE_FILTER=(-not -path "./vendor/*" -not -path "./node_modules/*" -not -path "./tools/*" -not -path "./tests/*" -not -path "./.git/*")
+xgettext $(find . -type f -name "*.php" "${SOURCE_FILTER[@]}") -o $LOCALES/$POTFILE -L PHP --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
+    --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICGAL" >/dev/null 2>&1
 
 echo Searching JS files...
 # Append locales from JavaScript
-xgettext $(find -type f -name "*.js") -o $LOCALES/$POTFILE -L JavaScript --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
-    --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICgal" >/dev/null 2>&1
+xgettext $(find . -type f -name "*.js" "${SOURCE_FILTER[@]}") -o $LOCALES/$POTFILE -L JavaScript --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
+    --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICGAL" >/dev/null 2>&1
 
 echo Searching TWIG files...
 # Append locales from Twig templates
@@ -42,8 +44,9 @@ for file in $(find ./templates -type f -name "*.twig"); do
     # 1. Convert file content to replace "{{ function(.*) }}" by "<?php function(.*); ?>" and extract strings via std input
     # 2. Replace "standard input:line_no" by file location in po file comments
     contents=$(cat $file | sed -r "s|\{\{\s*([a-z0-9_]+\(.*\))\s*\}\}|<?php \1; ?>|gi")
-    cat $file | perl -0pe "s/\{\{(.*?)\}\}/<?php \1; ?>/gism" | xgettext - -o $LOCALES/$POTFILE -L PHP --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
-        --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICgal"
+    # Strings can also sit in {% set %} / {% for %} tags, so expose both {{ }} and {% %} to the PHP lexer.
+    cat $file | perl -0pe "s/\{\{(.*?)\}\}/<?php \1; ?>/gism; s/\{%(.*?)%\}/<?php \1; ?>/gism" | xgettext - -o $LOCALES/$POTFILE -L PHP --add-comments=TRANS --from-code=UTF-8 --force-po --join-existing \
+        --keyword=__:1,2t -d $PLUGINNAME --copyright-holder "TICGAL"
     sed -i -r "s|standard input:([0-9]+)|$(echo $file | sed "s|./||"):\1|g" $LOCALES/$POTFILE
 done
 
@@ -58,7 +61,7 @@ LANG=C msginit --no-translator -i $LOCALES/$POTFILE -l en_GB -o $LOCALES/en_GB.p
 cd $LOCALES
 
 sed -i "s/SOME DESCRIPTIVE TITLE/$PLUGINNAME Glpi Plugin/" $POTFILE
-sed -i "s/FIRST AUTHOR <EMAIL@ADDRESS>, YEAR./TICgal, $(date +%Y)/" $POTFILE
+sed -i "s/FIRST AUTHOR <EMAIL@ADDRESS>, YEAR./TICGAL, $(date +%Y)/" $POTFILE
 sed -i "s/YEAR/$(date +%Y)/" $POTFILE
 
 #Update all languages with localazy

@@ -25,4 +25,4 @@ jobs:
     uses: TICGAL-Dev/.github-private/.github/workflows/web_static-analysis-scan.yml@v1
     with:
       glpi_version: "11.0.x"
-      plugin_name: "0GLPIxx"
+      plugin_name: "stamp"

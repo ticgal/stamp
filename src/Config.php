@@ -1,193 +1,132 @@
 <?php
 
 /**
+ * -------------------------------------------------------------------------
+ * Stamp plugin for GLPI
+ * Copyright (C) 2026 by the TICGAL Team.
+ * https://www.tic.gal
+ * -------------------------------------------------------------------------
+ * LICENSE
+ * This file is part of the Stamp plugin.
+ * Stamp plugin is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ * Stamp plugin is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * You should have received a copy of the GNU General Public License
+ * along with Stamp. If not, see <http://www.gnu.org/licenses/>.
+ * -------------------------------------------------------------------------
+ * @package   stamp
+ * @author    the TICGAL team
+ * @copyright Copyright (c) 2026 TICGAL team
+ * @license   AGPL License 3.0 or (at your option) any later version
+ *            http://www.gnu.org/licenses/agpl-3.0-standalone.html
+ * @link      https://www.tic.gal
+ * @since     2026
+ * -------------------------------------------------------------------------
  */
 
-namespace GlpiPlugin\Zzglpixx;
+declare(strict_types=1);
 
-use CommonDBTM;
-use CommonGLPI;
-use Config as CoreConfig;
-use Glpi\Application\View\TemplateRenderer;
-use GLPIKey;
-use GlpiPlugin\Zzglpixx\Traits\InstallableTable;
-use Log;
-use Migration;
-use Session;
+namespace GlpiPlugin\Stamp;
 
-class Config extends CommonDBTM
+/** Instance-wide settings. Labels are plain text, never HTML. */
+final class Config
 {
-    use InstallableTable;
+    public static function defaults(): array
+    {
+        return [
+            'enabled' => 1, 'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
+            'color' => '#9a3412', 'opacity' => 15, 'size' => 64,
+            'rotation' => -30, 'position' => 'center', 'banner_text_color' => 'auto',
+        ];
+    }
 
-    public static $rightname = 'config';
-
-    private static ?self $instance = null;
+    public static function environments(): array
+    {
+        return [
+            'preproduction' => __('Preproduction', 'stamp'),
+            'testing' => __('Testing', 'stamp'),
+            'development' => __('Development', 'stamp'),
+            'custom' => __('Custom text', 'stamp'),
+        ];
+    }
 
     /**
-     * {@inheritDoc}
+     * @param array $input Submitted or stored values.
+     * @param array $saved Current settings; supplies custom text when the hidden field is not submitted.
      */
-    public function __construct()
+    public static function validate(array $input, array $saved = []): array
     {
-        /** @var \DBmysql $DB */
-        global $DB;
-
-        if ($DB->tableExists($this->getTable())) {
-            $this->getFromDB(1);
+        $result = self::defaults();
+        if (!in_array($input['enabled'] ?? null, [0, 1, '0', '1'], true)) {
+            throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
         }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public static function getTypeName($nb = 0): string
-    {
-        return '0GLPIXO';
-    }
-
-    /**
-     * getInstance
-     *
-     * @param  int $n
-     * @return Config
-     */
-    public static function getInstance(int $n = 1): Config
-    {
-        /** @var \DBmysql $DB */
-        global $DB;
-
-        if (!isset(self::$instance)) {
-            self::$instance = new self();
-
-            // The table only exists once install() below is uncommented, and
-            // both getFromDB() and getEmpty() query it, so neither can run
-            // before that: the instance stays field-less on purpose.
-            if ($DB->tableExists(self::getTable()) && !self::$instance->getFromDB($n)) {
-                self::$instance->getEmpty();
+        $result['enabled'] = (int) $input['enabled'];
+        foreach (
+            [
+                'environment' => ['preproduction', 'testing', 'development', 'custom'],
+                'mode' => ['both', 'banner', 'watermark'],
+                'banner_text_color' => ['auto', 'white', 'black'],
+                'position' => ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
+            ] as $name => $allowed
+        ) {
+            if (!isset($input[$name]) || !is_string($input[$name]) || !in_array($input[$name], $allowed, true)) {
+                throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
             }
+            $result[$name] = $input[$name];
         }
-
-        return self::$instance;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public function prepareInputForUpdate($input): false|array
-    {
-        // Handle password fields
-
-        // Log update fields in history manually
-        foreach ($this->fields as $key => $value) {
-            if (isset($input[$key]) && $input[$key] != $value) {
-                Log::history(1, CoreConfig::class, [1, $key . ' ' . $value, $input[$key]]);
+        // The form disables the custom text input for presets, so keep the saved text when it is absent.
+        $customText = array_key_exists('custom_text', $input) ? $input['custom_text'] : (string) ($saved['custom_text'] ?? '');
+        if (!is_string($customText) || !preg_match('//u', $customText) || preg_match_all('/./us', $customText) > 500) {
+            throw new \InvalidArgumentException(__('Custom text must be at most 500 Unicode characters.', 'stamp'));
+        }
+        $result['custom_text'] = trim($customText);
+        if ($result['enabled'] === 1 && $result['environment'] === 'custom' && $result['custom_text'] === '') {
+            throw new \InvalidArgumentException(__('Enter custom text.', 'stamp'));
+        }
+        if (!isset($input['color']) || !is_string($input['color']) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $input['color'])) {
+            throw new \InvalidArgumentException(__('Choose a valid color.', 'stamp'));
+        }
+        $result['color'] = $input['color'];
+        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $name => [$min, $max]) {
+            if (!is_int($input[$name] ?? null) && !is_string($input[$name] ?? null)) {
+                throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
             }
-        }
-
-        return $input;
-    }
-
-    /**
-     * @param  array $input
-     * @param  string $key
-     *
-     * @return array
-     */
-    private static function blankPassword(array $input, string $key): array
-    {
-        if (isset($input[$key])) {
-            if (!empty($input[$key])) {
-                $input[$key] = (new GLPIKey())->encrypt($input[$key]);
-            } else {
-                unset($input[$key]);
+            $value = filter_var($input[$name] ?? null, FILTER_VALIDATE_INT);
+            if ($value === false || $value < $min || $value > $max) {
+                throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
             }
+            $result[$name] = $value;
         }
-        if (isset($input["_blank_{$key}"]) && $input["_blank_{$key}"]) {
-            $input[$key] = '';
-        }
-
-        return $input;
+        return $result;
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string|array
+    public static function read(): array
     {
-        switch ($item::getType()) {
-            case CoreConfig::getType():
-                return self::createTabEntry(self::getTypeName(1));
+        try {
+            return self::validate(\Config::getConfigurationValues('plugin:stamp') + self::defaults());
+        } catch (\InvalidArgumentException) {
+            return self::defaults();
         }
-
-        return '';
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool
+    public static function text(array $config, string $entity = '', string $username = '', string $url = ''): string
     {
-        switch ($item::getType()) {
-            case CoreConfig::getType():
-                return self::showFormConfig();
+        $environment = self::environments()[$config['environment']];
+        if ($config['environment'] !== 'custom') {
+            return $environment;
         }
-
-        return false;
-    }
-
-    /**
-     * Display the configuration form
-     */
-    public static function showFormConfig(): bool
-    {
-        $config = self::getInstance();
-        $template = "@0GLPIxx/pages/config.html.twig";
-        TemplateRenderer::getInstance()->display($template, [
-            'item' => $config,
+        // Single-pass substitution: a username containing braces cannot inject another placeholder.
+        $text = strtr($config['custom_text'], [
+            '{environment}' => __('Custom environment', 'stamp'),
+            '{entity}' => $entity,
+            '{username}' => $username,
+            '{url}' => $url,
         ]);
-
-        return true;
-    }
-
-    /**
-     * install
-     *
-     * @param  Migration $migration
-     * @return void
-     */
-    public static function install(Migration $migration): void
-    {
-        // The table has to exist even before the plugin declares any setting of
-        // its own: `components/form/header.html.twig` reads the item's columns,
-        // so the configuration tab cannot render without it. Add the settings as
-        // columns here, then drop the warning below.
-        $created = self::createTableIfMissing($migration, self::getTable(), '
-            `id` INT ' . self::keySign() . ' NOT NULL AUTO_INCREMENT,
-            PRIMARY KEY (`id`)
-        ');
-
-        if ($created) {
-            (new self())->add(['id' => 1]);
-        }
-
-        // * Remove this line when the plugin is ready
-        Session::addMessageAfterRedirect(
-            sprintf(
-                __('Plugin 0GLPIXO: %s not configured', '0GLPIxx'),
-                self::getTable(),
-            ),
-            false,
-            WARNING,
-        );
-    }
-
-    /**
-     * uninstall
-     *
-     * @param  Migration $migration
-     * @return void
-     */
-    public static function uninstall(Migration $migration): void
-    {
-        self::dropTable($migration, self::getTable());
+        return trim($text) !== '' ? $text : __('Custom environment', 'stamp');
     }
 }

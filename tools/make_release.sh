@@ -14,6 +14,35 @@ if [ ! "$PARENT_FOLDER_PATH" = "$INIT_PWD" ]; then
     cd $PARENT_FOLDER_PATH
 fi
 
+# Refuse to package if there are uncommitted changes: git checkout-index
+# only dumps the git index, so anything not committed would silently be
+# left out of the tarball.
+if [ -n "$(git status --porcelain)" ]; then
+    echo "There are uncommitted changes in the working tree."
+    git status
+    echo "Commit (or stash) them before packaging."
+    exit 1
+fi
+
+# Refuse to package if there are local commits not pushed to origin: the
+# resulting package would not match what is available in the repository.
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+git fetch origin "$CURRENT_BRANCH" --quiet 2>/dev/null
+
+if git rev-parse --verify "origin/$CURRENT_BRANCH" >/dev/null 2>&1; then
+    UNPUSHED_COMMITS=$(git rev-list "origin/$CURRENT_BRANCH..HEAD" --oneline)
+    if [ -n "$UNPUSHED_COMMITS" ]; then
+        echo "There are commits on '$CURRENT_BRANCH' not pushed to origin:"
+        echo "$UNPUSHED_COMMITS"
+        echo "Push them before packaging so the release matches the repository."
+        exit 1
+    fi
+else
+    echo "Branch '$CURRENT_BRANCH' has no upstream tracking branch on origin."
+    echo "Push it before packaging so the release can be verified against the repository."
+    exit 1
+fi
+
 # Check core file
 if [ ! -f setup.php ]; then
     echo "setup.php not found"
@@ -127,6 +156,8 @@ FILES_TO_DELETE=(
     # development folders
     "tools"
     "tests"
+    # internal plans, findings and manual sources (also export-ignored)
+    "docs"
     "phpunit"
     # internal process docs, not part of the shipped plugin
     "CONTRIBUTING.md"
@@ -155,6 +186,10 @@ for file in "${FILES_TO_DELETE[@]}"; do
         rm -rf "$file"
     fi
 done
+
+# CLAUDE.md files are developer-only AI assistant instructions, not part of
+# the shipped plugin; remove them wherever they appear in the tree.
+find . -iname "CLAUDE.md" -type f -delete
 
 # if exist composer.json, use composer install --no-dev
 if [ -f composer.json ]; then

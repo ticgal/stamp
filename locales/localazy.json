@@ -4,11 +4,11 @@
 		"deprecate": "project",
 		"files": [
 			{
-				"pattern": "0GLPIxx.pot",
+				"pattern": "stamp.pot",
 				"lang": "en_GB"
 			}, {
 				"group": "existing",
-				"file": "0GLPIxx.pot",
+				"file": "stamp.pot",
 				"pattern": "./*.po",
 				"type": "po",
 				"lang": "${autodetectLang}"

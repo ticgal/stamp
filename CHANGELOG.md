@@ -1,16 +1,28 @@
-# Changelog for 0GLPIXO
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+# Changelog
+<!-- changelog-format: 2 -->
 
 ## [Unreleased]
-### Added
-- New feature
 
-### Changed
-- Updated feature
+### Features
 
-### Fixed
-- Bug fix
+- Introduce environment labels for GLPI 12.
+- Choose Preproduction, Testing, Development, or custom text.
+- Display an environment banner, watermark, or both.
+- Customize the watermark appearance.
+- Choose automatic, white, or black banner text.
+- Use a rubber-stamp icon on the settings tab and environment ribbon.
+- Include user or entity names in custom labels.
+- Configure Stamp from its own tab under Setup > General.
+- Turn the environment label off without losing its settings.
+- Show the current GLPI address in custom labels with {url}.
+- Show the custom text field only when Custom text is selected.
+- Match the look of GLPI's other general settings tabs.
+
+### Bugs
+
+- Keep the watermark above tabs, panels, and dialogs while allowing clicks through it.
+- Keep rotated watermarks inside small screens.
+- Choose a readable banner text color automatically.
+- Keep entered settings after a validation error.
+- Accept custom labels in any language.
+- Resolve the current entity and user at render time while keeping anonymous labels free of identity data.

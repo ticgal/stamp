@@ -1,0 +1,145 @@
+# English translations for PACKAGE package.
+# Copyright (C) 2026 TICGAL
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 18:11+0100\n"
+"PO-Revision-Date: 2026-11-06 18:11+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ASCII\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: front/config.form.php:50
+msgid "Settings saved."
+msgstr "Settings saved."
+
+#: src/Config.php:51
+msgid "Preproduction"
+msgstr "Preproduction"
+
+#: src/Config.php:52
+msgid "Testing"
+msgstr "Testing"
+
+#: src/Config.php:53
+msgid "Development"
+msgstr "Development"
+
+#: src/Config.php:54 templates/config.html.twig:73
+msgid "Custom text"
+msgstr "Custom text"
+
+#: src/Config.php:66 src/Config.php:78
+msgid "Invalid selection."
+msgstr "Invalid selection."
+
+#: src/Config.php:85
+msgid "Custom text must be at most 500 Unicode characters."
+msgstr "Custom text must be at most 500 Unicode characters."
+
+#: src/Config.php:89
+msgid "Enter custom text."
+msgstr "Enter custom text."
+
+#: src/Config.php:92
+msgid "Choose a valid color."
+msgstr "Choose a valid color."
+
+#: src/Config.php:97 src/Config.php:101
+#, php-format
+msgid "Invalid value for %s."
+msgstr "Invalid value for %s."
+
+#: src/Config.php:125 src/Config.php:130
+msgid "Custom environment"
+msgstr "Custom environment"
+
+#: templates/config.html.twig:42
+msgid ""
+"Identify this GLPI environment for everyone, including on the login page."
+msgstr ""
+"Identify this GLPI environment for everyone, including on the login page."
+
+#: templates/config.html.twig:53
+msgid "When inactive, no banner or watermark is shown. Settings are kept."
+msgstr "When inactive, no banner or watermark is shown. Settings are kept."
+
+#: templates/config.html.twig:70
+msgid ""
+"Up to 500 characters, shown as plain text. Placeholders: {entity}, "
+"{username}, {url}, {environment}."
+msgstr ""
+"Up to 500 characters, shown as plain text. Placeholders: {entity}, "
+"{username}, {url}, {environment}."
+
+#: templates/config.html.twig:85 templates/config.html.twig:90
+msgid "Display"
+msgstr "Display"
+
+#: templates/config.html.twig:87
+msgid "Banner and watermark"
+msgstr "Banner and watermark"
+
+#: templates/config.html.twig:88
+msgid "Banner only"
+msgstr "Banner only"
+
+#: templates/config.html.twig:89
+msgid "Watermark only"
+msgstr "Watermark only"
+
+#: templates/config.html.twig:101
+msgid "Automatic contrast"
+msgstr "Automatic contrast"
+
+#: templates/config.html.twig:102
+msgid "White"
+msgstr "White"
+
+#: templates/config.html.twig:104
+msgid "Banner text color"
+msgstr "Banner text color"
+
+#: templates/config.html.twig:110
+msgid "Watermark appearance"
+msgstr "Watermark appearance"
+
+#: templates/config.html.twig:112
+msgid "Opacity (%)"
+msgstr "Opacity (%)"
+
+#: templates/config.html.twig:113
+msgid "Font size (px)"
+msgstr "Font size (px)"
+
+#: templates/config.html.twig:114
+msgid "Rotation (degrees)"
+msgstr "Rotation (degrees)"
+
+#: templates/config.html.twig:126
+msgid "Center"
+msgstr "Center"
+
+#: templates/config.html.twig:127
+msgid "Top left"
+msgstr "Top left"
+
+#: templates/config.html.twig:128
+msgid "Top right"
+msgstr "Top right"
+
+#: templates/config.html.twig:129
+msgid "Bottom left"
+msgstr "Bottom left"
+
+#: templates/config.html.twig:130
+msgid "Bottom right"
+msgstr "Bottom right"

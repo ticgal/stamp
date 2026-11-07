@@ -1,0 +1,136 @@
+{#
+ # -------------------------------------------------------------------------
+ # Stamp plugin for GLPI
+ # Copyright (C) 2026 by the TICGAL Team.
+ # https://www.tic.gal
+ # -------------------------------------------------------------------------
+ # LICENSE
+ # This file is part of the Stamp plugin.
+ # Stamp plugin is free software; you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation; either version 3 of the License, or
+ # (at your option) any later version.
+ # Stamp plugin is distributed in the hope that it will be useful,
+ # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ # GNU General Public License for more details.
+ # You should have received a copy of the GNU General Public License
+ # along with Stamp. If not, see <http://www.gnu.org/licenses/>.
+ # -------------------------------------------------------------------------
+ # @package   stamp
+ # @author    the TICGAL team
+ # @copyright Copyright (c) 2026 TICGAL team
+ # @license   AGPL License 3.0 or (at your option) any later version
+ #            http://www.gnu.org/licenses/agpl-3.0-standalone.html
+ # @link      https://www.tic.gal
+ # @since     2026
+ # -------------------------------------------------------------------------
+ #}
+
+{# Native Setup → General layout: core's base_form supplies the form element and the Save footer. #}
+{% extends 'pages/setup/general/base_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% set form_path = action %}
+{% set canedit = true %}
+
+{% block config_fields %}
+    {% set is_custom = config.environment == 'custom' %}
+
+    {{ fields.largeTitle(__('Environment'), 'ti ti-rubber-stamp', true) }}
+    <div class="col-12 mb-3 px-3">
+        <p class="text-secondary mb-0">{{ __('Identify this GLPI environment for everyone, including on the login page.', 'stamp') }}</p>
+    </div>
+    {% if error %}
+        <div class="col-12 px-3">
+            <div class="alert alert-danger" role="alert">{{ error }}</div>
+        </div>
+    {% endif %}
+
+    {{ fields.sliderField('enabled', config.enabled, __('Active'), {
+        id: 'stamp-enabled',
+        full_width: true,
+        helper: __('When inactive, no banner or watermark is shown. Settings are kept.', 'stamp'),
+    }) }}
+
+    <fieldset class="form-field row align-items-center col-12 glpi-full-width mb-2" data-testid="form-field-environment">
+        <legend class="col-form-label col-xxl-5 text-xxl-end">{{ __('Environment') }}</legend>
+        <div class="col-xxl-7 field-container d-flex flex-wrap gap-3 align-items-center">
+            {% for value, label in environments %}
+                <label class="form-check mb-0">
+                    <input class="form-check-input" type="radio" name="environment" value="{{ value }}" {{ config.environment == value ? 'checked' : '' }}>
+                    <span class="form-check-label">{{ label }}</span>
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+
+    {% set custom_help %}
+        <div class="small text-secondary mt-1" id="stamp-text-help">
+            {{ __('Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}.', 'stamp') }}
+        </div>
+    {% endset %}
+    {{ fields.textField('custom_text', config.custom_text, __('Custom text', 'stamp'), {
+        id: 'stamp-text',
+        full_width: true,
+        maxlength: 1000,
+        required: config.enabled and is_custom,
+        disabled: not is_custom,
+        add_field_class: is_custom ? '' : 'd-none',
+        add_field_attribs: {'data-stamp-custom-field': 'true'},
+        additional_attributes: {'aria-describedby': 'stamp-text-help'},
+        add_field_html: custom_help,
+    }) }}
+
+    {{ fields.largeTitle(__('Display', 'stamp'), 'ti ti-layout-navbar') }}
+    {{ fields.dropdownArrayField('mode', config.mode, {
+        'both': __('Banner and watermark', 'stamp'),
+        'banner': __('Banner only', 'stamp'),
+        'watermark': __('Watermark only', 'stamp'),
+    }, __('Display', 'stamp'), {
+        rand: '_stamp',
+        field_class: 'col-12 col-lg-4',
+        is_horizontal: false,
+    }) }}
+    {{ fields.colorField('color', config.color, __('Color'), {
+        id: 'stamp-color',
+        field_class: 'col-12 col-lg-4',
+        is_horizontal: false,
+    }) }}
+    {{ fields.dropdownArrayField('banner_text_color', config.banner_text_color, {
+        'auto': __('Automatic contrast', 'stamp'),
+        'white': __('White', 'stamp'),
+        'black': __('Black'),
+    }, __('Banner text color', 'stamp'), {
+        rand: '_stamp',
+        field_class: 'col-12 col-lg-4',
+        is_horizontal: false,
+    }) }}
+
+    {{ fields.largeTitle(__('Watermark appearance', 'stamp'), 'ti ti-droplet') }}
+    {% for name, field in {
+        'opacity': {label: __('Opacity (%)', 'stamp'), min: 5, max: 50},
+        'size': {label: __('Font size (px)', 'stamp'), min: 20, max: 120},
+        'rotation': {label: __('Rotation (degrees)', 'stamp'), min: -60, max: 60},
+    } %}
+        {{ fields.numberField(name, attribute(config, name), field.label, {
+            id: 'stamp-' ~ name,
+            min: field.min,
+            max: field.max,
+            required: true,
+            field_class: 'col-12 col-md-6 col-xl-3',
+            is_horizontal: false,
+        }) }}
+    {% endfor %}
+    {{ fields.dropdownArrayField('position', config.position, {
+        'center': __('Center', 'stamp'),
+        'top-left': __('Top left', 'stamp'),
+        'top-right': __('Top right', 'stamp'),
+        'bottom-left': __('Bottom left', 'stamp'),
+        'bottom-right': __('Bottom right', 'stamp'),
+    }, __('Position'), {
+        rand: '_stamp',
+        field_class: 'col-12 col-md-6 col-xl-3',
+            is_horizontal: false,
+    }) }}
+{% endblock %}

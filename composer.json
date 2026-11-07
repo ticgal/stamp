@@ -8,7 +8,7 @@
     "config": {
         "optimize-autoloader": true,
         "platform": {
-            "php": "8.2.0"
+            "php": "8.3.0"
         },
         "sort-packages": true,
         "allow-plugins": {
@@ -17,13 +17,8 @@
     },
     "autoload": {
         "psr-4": {
-            "GlpiPlugin\\Zzglpixx\\": "src/",
+            "GlpiPlugin\\Stamp\\": "src/",
             "CustomPHPStanRules\\": "tools/phpstan/rules/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Glpi\\Tools\\": "../../tools/src/"
         }
     }
 }
