@@ -9,7 +9,7 @@ Stamp identifies a GLPI instance with an environment banner, a text watermark, o
 | GLPI | 11.0.9 to 11.0.x, and 12.0.x | 11.0.12 and 12.0.1 |
 | PHP | 8.3 or later, within the range your GLPI version accepts | 8.5 on both GLPI versions; 8.6 in CI ahead of GLPI's own support |
 
-Stamp is inspired by [Olivier Moron](https://plugins.glpi-project.org/#/author/39/plugins)'s [Watermark](https://github.com/tomolimo/watermark) plugin, which shows a watermark text over GLPI pages so instances such as GLPI Prod, GLPI Test and GLPI Dev can't be confused; it targets profiles that can update GLPI's configuration, with an option to force it for everyone. Watermark no longer appears to be maintained, so we wrote Stamp from scratch: a small feature that matters when you look after dozens, or even hundreds, of GLPI instances. Stamp keeps the idea but takes a different approach: the environment is part of the instance's identity, not an admin warning, so every user sees it, including on the login page, as a banner, a watermark or both. The presets use fixed colors, green for Development, orange for Testing and red-orange for Preproduction, so you can tell which kind of environment you are on at a glance, on every instance. Custom still lets you choose your own text and color.
+Stamp is inspired by [Olivier Moron](https://plugins.glpi-project.org/#/author/39/plugins)'s [Watermark](https://github.com/tomolimo/watermark) plugin, which shows a watermark text over GLPI pages so instances such as GLPI Prod, GLPI Test and GLPI Dev can't be confused; it targets profiles that can update GLPI's configuration, with an option to force it for everyone. Watermark no longer appears to be maintained, so we wrote Stamp from scratch: a small feature that matters when you look after dozens, or even hundreds, of GLPI instances. Stamp keeps the idea but takes a different approach: the environment is part of the instance's identity, not an admin warning, so every user sees it, including on the login page, as a banner, a watermark or both. The presets use fixed colors, green for Development, orange for Testing and red for Preproduction, so you can tell which kind of environment you are on at a glance, on every instance. Custom still lets you choose your own text and color.
 
 Extract the package into GLPI's `plugins` directory, so that `plugins/stamp/setup.php` exists. Install and activate **Stamp** in **Setup → Plugins**, then open **Setup → General → Stamp**. The plugin’s Configure link also opens this settings tab. On GLPI 12, GLPI may ask you to confirm your identity before entering general settings or saving them. GLPI 11 has no such prompt, so saving doesn't ask for your password again, just like GLPI 11's own settings. Only users with permission to update GLPI's general configuration can change settings.
 
@@ -21,10 +21,10 @@ Presets use a fixed color code, so every Stamp install signals the same environm
 | --- | --- |
 | Development | Green `#48c063` |
 | Testing | Orange `#ffa500` |
-| Preproduction | Red-orange `#e75623` |
+| Preproduction | Red `#d9302c` |
 | Custom | The chosen stamp color |
 
-The three preset colors share the same color strength and similar lightness, so with Banner text color on Automatic (the default) all of them get black text, at a contrast of at least 5.8:1.
+The three preset colors share a similar color strength and get darker the closer the environment is to production. With Banner text color on Automatic (the default), Development and Testing get black text and Preproduction gets white text, each at a contrast of at least 4.7:1.
 
 The custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
 

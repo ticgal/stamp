@@ -42,7 +42,7 @@ final class ConfigValidationTest extends StampTestCase
 {
     public static function presets(): iterable
     {
-        yield 'preproduction' => ['preproduction', 'Preproduction', '#e75623'];
+        yield 'preproduction' => ['preproduction', 'Preproduction', '#d9302c'];
         yield 'testing' => ['testing', 'Testing', '#ffa500'];
         yield 'development' => ['development', 'Development', '#48c063'];
     }
