@@ -38,10 +38,11 @@ final class Config
 {
     public static function defaults(): array
     {
+        // A fresh install starts inactive, so nothing shows until an administrator turns Stamp on.
         return [
-            'enabled' => 1, 'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
-            'color' => '#9a3412', 'opacity' => 15, 'size' => 64,
-            'rotation' => -30, 'position' => 'center', 'banner_text_color' => 'auto',
+            'enabled' => 0, 'show_on_login' => 1, 'environment' => 'custom', 'custom_text' => '{environment} {url}',
+            'mode' => 'both', 'color' => '#123456', 'opacity' => 50, 'size' => 50,
+            'rotation' => 30, 'position' => 'top-right', 'banner_text_color' => 'auto',
         ];
     }
 
@@ -51,8 +52,24 @@ final class Config
             'preproduction' => __('Preproduction', 'stamp'),
             'testing' => __('Testing', 'stamp'),
             'development' => __('Development', 'stamp'),
-            'custom' => __('Custom text', 'stamp'),
+            'custom' => __('Custom', 'stamp'),
         ];
+    }
+
+    /** Fixed traffic-light colors: the closer to production, the warmer. Production is not a preset. */
+    public static function presetColors(): array
+    {
+        return [
+            'preproduction' => '#e75623',
+            'testing' => '#ffa500',
+            'development' => '#48c063',
+        ];
+    }
+
+    /** Color shown for the configured environment: the preset color, or the saved color for custom text. */
+    public static function displayColor(array $config): string
+    {
+        return self::presetColors()[$config['environment']] ?? $config['color'];
     }
 
     /**
@@ -62,10 +79,16 @@ final class Config
     public static function validate(array $input, array $saved = []): array
     {
         $result = self::defaults();
-        if (!in_array($input['enabled'] ?? null, [0, 1, '0', '1'], true)) {
-            throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
+        // An inactive form disables every other field, so only `enabled` is submitted: keep the saved values.
+        if (in_array($input['enabled'] ?? null, [0, '0'], true)) {
+            $input += $saved + self::defaults();
         }
-        $result['enabled'] = (int) $input['enabled'];
+        foreach (['enabled', 'show_on_login'] as $name) {
+            if (!in_array($input[$name] ?? null, [0, 1, '0', '1'], true)) {
+                throw self::invalid();
+            }
+            $result[$name] = (int) $input[$name];
+        }
         foreach (
             [
                 'environment' => ['preproduction', 'testing', 'development', 'custom'],
@@ -75,7 +98,7 @@ final class Config
             ] as $name => $allowed
         ) {
             if (!isset($input[$name]) || !is_string($input[$name]) || !in_array($input[$name], $allowed, true)) {
-                throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));
+                throw self::invalid();
             }
             $result[$name] = $input[$name];
         }
@@ -88,21 +111,29 @@ final class Config
         if ($result['enabled'] === 1 && $result['environment'] === 'custom' && $result['custom_text'] === '') {
             throw new \InvalidArgumentException(__('Enter custom text.', 'stamp'));
         }
-        if (!isset($input['color']) || !is_string($input['color']) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $input['color'])) {
+        // The color input is disabled for presets too, so keep the saved color (or the default) when it is absent.
+        $color = array_key_exists('color', $input) ? $input['color'] : ($saved['color'] ?? $result['color']);
+        if (!is_string($color) || !preg_match('/^#[0-9a-fA-F]{6}$/D', $color)) {
             throw new \InvalidArgumentException(__('Choose a valid color.', 'stamp'));
         }
-        $result['color'] = $input['color'];
+        $result['color'] = $color;
         foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $name => [$min, $max]) {
             if (!is_int($input[$name] ?? null) && !is_string($input[$name] ?? null)) {
-                throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
+                throw self::invalid();
             }
             $value = filter_var($input[$name] ?? null, FILTER_VALIDATE_INT);
             if ($value === false || $value < $min || $value > $max) {
-                throw new \InvalidArgumentException(sprintf(__('Invalid value for %s.', 'stamp'), $name));
+                throw self::invalid();
             }
             $result[$name] = $value;
         }
         return $result;
+    }
+
+    /** Choices and bounds are enforced by the form, so this follows a tampered request: core's generic message is enough. */
+    private static function invalid(): \InvalidArgumentException
+    {
+        return new \InvalidArgumentException(__('At least one field has an incorrect value'));
     }
 
     public static function read(): array
@@ -122,11 +153,11 @@ final class Config
         }
         // Single-pass substitution: a username containing braces cannot inject another placeholder.
         $text = strtr($config['custom_text'], [
-            '{environment}' => __('Custom environment', 'stamp'),
+            '{environment}' => __('Custom', 'stamp'),
             '{entity}' => $entity,
             '{username}' => $username,
             '{url}' => $url,
         ]);
-        return trim($text) !== '' ? $text : __('Custom environment', 'stamp');
+        return trim($text) !== '' ? $text : __('Custom', 'stamp');
     }
 }

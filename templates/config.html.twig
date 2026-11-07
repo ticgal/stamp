@@ -38,9 +38,6 @@
     {% set is_custom = config.environment == 'custom' %}
 
     {{ fields.largeTitle(__('Environment'), 'ti ti-rubber-stamp', true) }}
-    <div class="col-12 mb-3 px-3">
-        <p class="text-secondary mb-0">{{ __('Identify this GLPI environment for everyone, including on the login page.', 'stamp') }}</p>
-    </div>
     {% if error %}
         <div class="col-12 px-3">
             <div class="alert alert-danger" role="alert">{{ error }}</div>
@@ -53,61 +50,66 @@
         helper: __('When inactive, no banner or watermark is shown. Settings are kept.', 'stamp'),
     }) }}
 
-    <fieldset class="form-field row align-items-center col-12 glpi-full-width mb-2" data-testid="form-field-environment">
+    {# data-stamp-setting marks every setting except Active: stamp.js disables them while inactive. #}
+    <fieldset class="form-field row align-items-center col-12 glpi-full-width mb-2" data-testid="form-field-environment" data-stamp-setting="true">
         <legend class="col-form-label col-xxl-5 text-xxl-end">{{ __('Environment') }}</legend>
         <div class="col-xxl-7 field-container d-flex flex-wrap gap-3 align-items-center">
             {% for value, label in environments %}
                 <label class="form-check mb-0">
                     <input class="form-check-input" type="radio" name="environment" value="{{ value }}" {{ config.environment == value ? 'checked' : '' }}>
-                    <span class="form-check-label">{{ label }}</span>
+                    <span class="form-check-label">
+                        {% if preset_colors[value] is defined %}
+                            <span class="d-inline-block rounded-circle align-middle me-1" style="width: .75rem; height: .75rem; background-color: {{ preset_colors[value] }};" aria-hidden="true" data-stamp-swatch="{{ value }}"></span>
+                        {% endif %}
+                        {{ label }}
+                    </span>
                 </label>
             {% endfor %}
         </div>
     </fieldset>
 
-    {% set custom_help %}
-        <div class="small text-secondary mt-1" id="stamp-text-help">
-            {{ __('Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}.', 'stamp') }}
-        </div>
-    {% endset %}
-    {{ fields.textField('custom_text', config.custom_text, __('Custom text', 'stamp'), {
+    {# maxlength counts UTF-16 units, so 500 supplementary characters fit; the 500 code point limit is enforced by JS and Config::validate(). #}
+    {{ fields.textField('custom_text', config.custom_text, __('Text', 'stamp'), {
         id: 'stamp-text',
-        full_width: true,
         maxlength: 1000,
         required: config.enabled and is_custom,
         disabled: not is_custom,
         add_field_class: is_custom ? '' : 'd-none',
-        add_field_attribs: {'data-stamp-custom-field': 'true'},
-        additional_attributes: {'aria-describedby': 'stamp-text-help'},
-        add_field_html: custom_help,
+        add_field_attribs: {'data-stamp-custom-field': 'true', 'data-stamp-setting': 'true'},
+        helper: __('Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}.', 'stamp'),
+    }) }}
+    {# Presets use fixed colors; the picker only applies to Custom. A disabled input is not submitted. #}
+    {{ fields.colorField('color', config.color, __('Stamp color', 'stamp'), {
+        id: 'stamp-color',
+        disabled: not is_custom,
+        add_field_class: is_custom ? '' : 'd-none',
+        add_field_attribs: {'data-stamp-custom-field': 'true', 'data-stamp-setting': 'true'},
     }) }}
 
     {{ fields.largeTitle(__('Display', 'stamp'), 'ti ti-layout-navbar') }}
+    {{ fields.sliderField('show_on_login', config.show_on_login, __('Show on login', 'stamp'), {
+        id: 'stamp-show-on-login',
+        add_field_attribs: {'data-stamp-setting': 'true'},
+        helper: __('Also show the stamp on the login and password-reset pages.', 'stamp'),
+    }) }}
     {{ fields.dropdownArrayField('mode', config.mode, {
         'both': __('Banner and watermark', 'stamp'),
         'banner': __('Banner only', 'stamp'),
         'watermark': __('Watermark only', 'stamp'),
-    }, __('Display', 'stamp'), {
+    }, __('Show as', 'stamp'), {
         rand: '_stamp',
-        field_class: 'col-12 col-lg-4',
-        is_horizontal: false,
-    }) }}
-    {{ fields.colorField('color', config.color, __('Color'), {
-        id: 'stamp-color',
-        field_class: 'col-12 col-lg-4',
-        is_horizontal: false,
+        add_field_attribs: {'data-stamp-setting': 'true'},
     }) }}
     {{ fields.dropdownArrayField('banner_text_color', config.banner_text_color, {
-        'auto': __('Automatic contrast', 'stamp'),
+        'auto': __('Automatic', 'stamp'),
         'white': __('White', 'stamp'),
         'black': __('Black'),
     }, __('Banner text color', 'stamp'), {
         rand: '_stamp',
-        field_class: 'col-12 col-lg-4',
-        is_horizontal: false,
+        add_field_attribs: {'data-stamp-setting': 'true'},
     }) }}
 
-    {{ fields.largeTitle(__('Watermark appearance', 'stamp'), 'ti ti-droplet') }}
+    {{ fields.largeTitle(__('Watermark', 'stamp'), 'ti ti-droplet') }}
     {% for name, field in {
         'opacity': {label: __('Opacity (%)', 'stamp'), min: 5, max: 50},
         'size': {label: __('Font size (px)', 'stamp'), min: 20, max: 120},
@@ -118,8 +120,7 @@
             min: field.min,
             max: field.max,
             required: true,
-            field_class: 'col-12 col-md-6 col-xl-3',
-            is_horizontal: false,
+            add_field_attribs: {'data-stamp-setting': 'true'},
         }) }}
     {% endfor %}
     {{ fields.dropdownArrayField('position', config.position, {
@@ -130,7 +131,6 @@
         'bottom-right': __('Bottom right', 'stamp'),
     }, __('Position'), {
         rand: '_stamp',
-        field_class: 'col-12 col-md-6 col-xl-3',
-            is_horizontal: false,
+        add_field_attribs: {'data-stamp-setting': 'true'},
     }) }}
 {% endblock %}

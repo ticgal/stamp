@@ -5,6 +5,14 @@
 
 ### Features
 
+- Stamp is now available in Galician, Spanish, French and Portuguese.
+- The README now credits Olivier Moron's Watermark plugin as Stamp's inspiration and explains how Stamp's approach differs.
+- New installations start with Stamp turned off, so nothing appears until an administrator activates it.
+- While Stamp is turned off, its other settings are greyed out and keep their saved values.
+- Choose whether the stamp also appears on the login and password pages.
+- Preset environments now use fixed colors, green for Development, orange for Testing and red-orange for Preproduction, so you can tell them apart at a glance.
+- Custom keeps its own color picker, so you can still choose any color you like.
+- Clearer settings labels: Custom, Text, Stamp color, Show as, Automatic and Watermark.
 - Introduce environment labels for GLPI 12.
 - Choose Preproduction, Testing, Development, or custom text.
 - Display an environment banner, watermark, or both.
@@ -15,11 +23,14 @@
 - Configure Stamp from its own tab under Setup > General.
 - Turn the environment label off without losing its settings.
 - Show the current GLPI address in custom labels with {url}.
-- Show the custom text field only when Custom text is selected.
+- Show the custom text field only when Custom is selected.
 - Match the look of GLPI's other general settings tabs.
 
 ### Bugs
 
+- Invalid settings now show GLPI's standard error message in your language instead of an untranslated field name.
+- Saving Stamp settings now asks you to confirm your identity, like GLPI's own settings.
+- With Show on login off, logged-out visitors no longer see the stamp on error pages or the public FAQ.
 - Keep the watermark above tabs, panels, and dialogs while allowing clicks through it.
 - Keep rotated watermarks inside small screens.
 - Choose a readable banner text color automatically.

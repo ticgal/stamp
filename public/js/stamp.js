@@ -174,22 +174,39 @@
     if (!customText || customText.dataset.stampValidation) return;
     customText.dataset.stampValidation = 'true';
     var form = customText.form;
-    var field = customText.closest('[data-stamp-custom-field]') || customText;
 
     var validateCustomText = function () {
       var tooLong = Array.from(customText.value).length > 500;
       customText.setCustomValidity(tooLong ? 'Please use no more than 500 Unicode code points.' : '');
     };
 
-    // Only Custom text needs the field; a disabled input is not submitted, so the server keeps the saved text.
+    // Select2 and Spectrum draw their own widgets; keep them in step with the original input.
+    var syncWidget = function (input) {
+      if (!window.jQuery) return;
+      var $input = window.jQuery(input);
+      if (input.tagName === 'SELECT') {
+        if ($input.data('select2')) $input.trigger('change.select2');
+      } else if (typeof $input.spectrum === 'function' && $input.data('spectrum.id') !== undefined) {
+        $input.spectrum(input.disabled ? 'disable' : 'enable');
+      }
+    };
+
+    // Disabled inputs are not submitted, so the server keeps saved values: every [data-stamp-setting] field is
+    // disabled while inactive, and only Custom uses the text and color fields.
     var syncCustomText = function () {
       if (!form) return;
       var selected = form.querySelector('input[name="environment"]:checked');
       var isCustom = !!selected && selected.value === 'custom';
       var enabled = form.querySelector('input[type="checkbox"][name="enabled"]');
-      field.classList.toggle('d-none', !isCustom);
-      customText.disabled = !isCustom;
-      customText.required = isCustom && (!enabled || enabled.checked);
+      var isActive = !enabled || enabled.checked;
+      form.querySelectorAll('[data-stamp-setting] :is(input, select, textarea)[name]').forEach(function (input) {
+        input.disabled = !isActive || (!isCustom && !!input.closest('[data-stamp-custom-field]'));
+        syncWidget(input);
+      });
+      form.querySelectorAll('[data-stamp-custom-field]').forEach(function (field) {
+        field.classList.toggle('d-none', !isCustom);
+      });
+      customText.required = isCustom && isActive;
     };
 
     customText.addEventListener('input', validateCustomText);

@@ -1,22 +1,35 @@
 # Stamp
 
-Stamp identifies a GLPI 12 instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and visitors to the login page. Requires GLPI 12.0.x. Version 0.2.0 is currently unreleased.
+Stamp identifies a GLPI 12 instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Requires GLPI 12.0.x. Version 0.3.0 is currently unreleased.
+
+Stamp is inspired by [Olivier Moron](https://plugins.glpi-project.org/#/author/39/plugins)'s [Watermark](https://github.com/tomolimo/watermark) plugin, which shows a watermark text over GLPI pages so instances such as GLPI Prod, GLPI Test and GLPI Dev can't be confused; it targets profiles that can update GLPI's configuration, with an option to force it for everyone. Watermark no longer appears to be maintained, so we wrote Stamp from scratch: a small feature that matters when you look after dozens, or even hundreds, of GLPI instances. Stamp keeps the idea but takes a different approach: the environment is part of the instance's identity, not an admin warning, so every user sees it, including on the login page, as a banner, a watermark or both. The presets use fixed colors, green for Development, orange for Testing and red-orange for Preproduction, so you can tell which kind of environment you are on at a glance, on every instance. Custom still lets you choose your own text and color.
 
 Extract the package into GLPI's `plugins` directory, so that `plugins/stamp/setup.php` exists. Install and activate **Stamp** in **Setup → Plugins**, then open **Setup → General → Stamp**. The plugin’s Configure link also opens this settings tab. GLPI may ask you to confirm your identity before entering general settings. Only users with permission to update GLPI's general configuration can change settings.
 
-Use **Active** to turn the banner and watermark off without losing your settings; it is on by default. Select Preproduction, Testing, Development, or Custom text; the Custom text field appears only for Custom text, and switching to a preset keeps the saved text. Choose the display mode and color, then set watermark opacity (5–50%), font size (20–120 px), rotation (−60 to 60°), and position. Banner text color can be Automatic contrast, White, or Black. Automatic contrast selects the foreground from the background; choose White to keep white lettering explicitly. Settings apply instance-wide; there are no profile or entity filters and no dismissal or live preview.
+Use **Active** to turn the banner and watermark off without losing your settings. A new installation starts inactive, set to Custom with the text `{environment} {url}`, so nothing appears until an administrator turns it on. While Stamp is inactive, every other setting is greyed out and keeps its saved value. Select Preproduction, Testing, Development, or Custom. The **Text** and **Stamp color** fields appear only for Custom; switching to a preset keeps the saved text and color. Use **Show on login** (on by default) to decide whether the stamp also appears on the pages shown before sign-in: login, forgotten and reset password. Use **Show as** to choose banner, watermark or both, then set watermark opacity (5–50%), font size (20–120 px), rotation (−60 to 60°), and position. Banner text color can be Automatic, White, or Black. Automatic selects the foreground from the background; choose White to keep white lettering explicitly. Settings apply instance-wide; there are no profile or entity filters and no dismissal or live preview.
 
-Custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
+Presets use a fixed color code, so every Stamp install signals the same environment the same way. There is no formal standard; Stamp follows the common "traffic light" convention, where the closer to production, the warmer the color. Production is not a preset, so red stays free for Custom.
+
+| Environment | Color |
+| --- | --- |
+| Development | Green `#48c063` |
+| Testing | Orange `#ffa500` |
+| Preproduction | Red-orange `#e75623` |
+| Custom | The chosen stamp color |
+
+The three preset colors share the same color strength and similar lightness, so with Banner text color on Automatic (the default) all of them get black text, at a contrast of at least 5.8:1.
+
+The custom text accepts up to 500 Unicode code points and is required only while Stamp is active. It displays literally, including HTML-like text. Available placeholders:
 
 | Placeholder | Value |
 | --- | --- |
 | `{entity}` | Current entity's complete name; empty on anonymous pages |
 | `{username}` | Current login name; empty on anonymous pages |
 | `{url}` | Host, port and GLPI path of the current address, such as `testing.example.com:8443/glpi`; no scheme, page or query |
-| `{environment}` | “Custom environment” when Custom text is selected |
+| `{environment}` | “Custom” when Custom is selected |
 
-Placeholders apply to Custom text only and expand once. If expansion is empty, the marker reads “Custom environment”. Preset environments display their translated names. Deactivation removes the display; reinstallation preserves settings; uninstall removes Stamp's settings.
+Placeholders apply to the custom text only and expand once. If expansion is empty, the marker reads “Custom”. Preset environments display their translated names. Deactivation removes the display; reinstallation preserves settings; uninstall removes Stamp's settings.
 
-Run focused checks with `php tests/config.php` and `php tests/header.php`. Browser checks require Playwright with Chromium: run `node tests/render.cjs` (set `PLAYWRIGHT_MODULE` to an installed Playwright module path when needed). `node tests/glpi.cjs` checks an installed, active plugin in a disposable development instance; configure `GLPI_URL`, `GLPI_USER`, and `GLPI_PASSWORD` (defaults: localhost:60512, glpi/glpi). It temporarily changes Stamp settings and restores them. `node tests/acceptance.cjs` adds role, entity, dialog and adversarial-text checks using GLPI's demo accounts, and `tests/lifecycle.sh` exercises reinstall, deactivation and uninstall in a podman instance (`GLPI_WEB`, `GLPI_DB`, `GLPI_URL`); both restore the original settings. Build an installation archive with `python3 tools/package.py /tmp/stamp-0.2.0.tar.gz`. Packaging includes only runtime files, this README, the changelog, and the license; it excludes internal `docs`, tests, tools, Git metadata, and local credentials.
+Run the PHPUnit suite (`tests/Integration/`) against a GLPI 12 source checkout with an installed test database: `GLPI_ROOT=<glpi> GLPI_ENVIRONMENT=testing GLPI_CONFIG_DIR=<glpi>/tests/config <glpi>/vendor/bin/phpunit` from this directory. Browser checks require Playwright with Chromium: run `node tests/render.cjs` (set `PLAYWRIGHT_MODULE` to an installed Playwright module path when needed). `node tests/glpi.cjs` checks an installed, active plugin in a disposable development instance; configure `GLPI_URL`, `GLPI_USER`, and `GLPI_PASSWORD` (defaults: localhost:60512, glpi/glpi). It temporarily changes Stamp settings and restores them. `node tests/acceptance.cjs` adds role, entity, dialog and adversarial-text checks using GLPI's demo accounts, and `tests/lifecycle.sh` exercises reinstall, deactivation and uninstall in a podman instance (`GLPI_WEB`, `GLPI_DB`, `GLPI_URL`); both restore the original settings. Build an installation archive with `python3 tools/package.py /tmp/stamp-0.3.0.tar.gz`. Packaging includes only runtime files, this README, the changelog, and the license; it excludes internal `docs`, tests, tools, Git metadata, and local credentials.
 
-Author: TICGAL. Licensed under AGPL-3.0-or-later; see [LICENSE](LICENSE). Stamp is a new implementation inspired by the purpose of the Watermark plugin.
+Author: TICGAL. Licensed under AGPL-3.0-or-later; see [LICENSE](LICENSE). Stamp is a new implementation inspired by the purpose of the [Watermark](https://github.com/tomolimo/watermark) plugin.

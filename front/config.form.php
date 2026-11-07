@@ -36,6 +36,9 @@ use GlpiPlugin\Stamp\Settings;
 
 // GLPI 12 bootstraps legacy plugin routes before executing this file.
 Session::checkRight(Config::$rightname, UPDATE);
+// Like core's own settings save, require identity confirmation (re-authentication);
+// core redirects to the prompt and replays this POST afterwards.
+(new Config())->checkGlobal(UPDATE);
 if (!Plugin::isPluginActive('stamp')) {
     throw new Glpi\Exception\Http\NotFoundHttpException();
 }
@@ -47,7 +50,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     try {
         $config = StampConfig::validate($_POST, StampConfig::read());
         Config::setConfigurationValues('plugin:stamp', $config);
-        Session::addMessageAfterRedirect(__('Settings saved.', 'stamp'));
+        Session::addMessageAfterRedirect(__s('Settings saved.', 'stamp'));
         unset($_SESSION['plugin_stamp_form']);
         Html::redirect(Settings::getSettingsUrl());
     } catch (InvalidArgumentException $exception) {
