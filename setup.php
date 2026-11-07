@@ -46,7 +46,7 @@ function plugin_version_stamp(): array
         'license' => 'AGPLv3+',
         'requirements' => [
             'glpi' => ['min' => '11.0.9', 'max' => '12.0.99'],
-            'php' => ['min' => '8.2'],
+            'php' => ['min' => '8.3'],
         ],
     ];
 }
