@@ -64,11 +64,28 @@ final class ConfigValidationTest extends StampTestCase
 
     public function testDefaults(): void
     {
+        // A fresh install must not show anything until an administrator turns Stamp on.
         $defaults = Config::defaults();
-        $this->assertSame(1, $defaults['enabled']);
+        $this->assertSame(0, $defaults['enabled']);
         $this->assertSame(1, $defaults['show_on_login']);
-        $this->assertSame('testing', $defaults['environment']);
+        $this->assertSame('custom', $defaults['environment']);
+        $this->assertSame('{environment} {url}', $defaults['custom_text']);
         $this->assertSame('auto', $defaults['banner_text_color']);
+        $this->assertSame($defaults, Config::validate($defaults));
+    }
+
+    public function testInactiveSaveKeepsEverySavedValue(): void
+    {
+        // While inactive the form disables every other field, so the browser submits only `enabled`.
+        $saved = self::input(['environment' => 'custom', 'custom_text' => 'Kept', 'color' => '#abcdef', 'mode' => 'banner', 'opacity' => 20, 'show_on_login' => 0]);
+        $config = Config::validate(['enabled' => '0'], Config::validate($saved));
+        $this->assertSame(['enabled' => 0] + Config::validate($saved), $config);
+    }
+
+    public function testInactiveSaveStillChecksSubmittedValues(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        Config::validate(['enabled' => '0', 'mode' => 'nope'], Config::validate(self::input()));
     }
 
     public static function validChoices(): iterable

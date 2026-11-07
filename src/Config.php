@@ -38,10 +38,11 @@ final class Config
 {
     public static function defaults(): array
     {
+        // A fresh install starts inactive, so nothing shows until an administrator turns Stamp on.
         return [
-            'enabled' => 1, 'show_on_login' => 1, 'environment' => 'testing', 'custom_text' => '', 'mode' => 'both',
-            'color' => '#9a3412', 'opacity' => 15, 'size' => 64,
-            'rotation' => -30, 'position' => 'center', 'banner_text_color' => 'auto',
+            'enabled' => 0, 'show_on_login' => 1, 'environment' => 'custom', 'custom_text' => '{environment} {url}',
+            'mode' => 'both', 'color' => '#123456', 'opacity' => 50, 'size' => 50,
+            'rotation' => 30, 'position' => 'top-right', 'banner_text_color' => 'auto',
         ];
     }
 
@@ -78,6 +79,10 @@ final class Config
     public static function validate(array $input, array $saved = []): array
     {
         $result = self::defaults();
+        // An inactive form disables every other field, so only `enabled` is submitted: keep the saved values.
+        if (in_array($input['enabled'] ?? null, [0, '0'], true)) {
+            $input += $saved + self::defaults();
+        }
         foreach (['enabled', 'show_on_login'] as $name) {
             if (!in_array($input[$name] ?? null, [0, 1, '0', '1'], true)) {
                 throw new \InvalidArgumentException(__('Invalid selection.', 'stamp'));

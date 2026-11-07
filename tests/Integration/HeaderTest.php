@@ -33,7 +33,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Stamp\Tests\Integration;
 
-use GlpiPlugin\Stamp\Config;
 use GlpiPlugin\Stamp\Header;
 
 /** The JSON payload published in the page header (meta stamp-config). */
@@ -46,7 +45,7 @@ final class HeaderTest extends StampTestCase
 
     private function storeCustom(string $text, array $extra = []): void
     {
-        $this->store(array_replace(Config::defaults(), ['environment' => 'custom', 'custom_text' => $text], $extra));
+        $this->store(array_replace(self::activeDefaults(), ['environment' => 'custom', 'custom_text' => $text], $extra));
     }
 
     public function testLoggedInPayloadExpandsEntityAndUsername(): void
@@ -84,14 +83,14 @@ final class HeaderTest extends StampTestCase
 
     public function testInactivePublishesOnlyTheSwitch(): void
     {
-        $this->store(['enabled' => 0] + Config::defaults());
+        $this->store(['enabled' => 0] + self::activeDefaults());
         $this->assertSame(['enabled' => false], $this->payload(false));
         $this->assertSame(['enabled' => false], $this->payload(true));
     }
 
     public function testShowOnLoginOffHidesAnonymousPagesOnly(): void
     {
-        $this->store(['show_on_login' => 0] + Config::defaults());
+        $this->store(['show_on_login' => 0] + self::activeDefaults());
         $this->assertSame(['enabled' => false], $this->payload(true));
         $this->assertTrue($this->payload(false)['enabled']);
     }
@@ -110,7 +109,7 @@ final class HeaderTest extends StampTestCase
 
     public function testPresetPublishesItsFixedColor(): void
     {
-        $this->store(['environment' => 'testing', 'color' => '#123456'] + Config::defaults());
+        $this->store(['environment' => 'testing', 'color' => '#123456'] + self::activeDefaults());
         $this->assertSame('#ffa500', $this->payload(false)['color']);
         $this->storeCustom('QA', ['color' => '#123456']);
         $this->assertSame('#123456', $this->payload(false)['color']);

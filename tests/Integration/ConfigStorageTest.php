@@ -51,7 +51,8 @@ final class ConfigStorageTest extends StampTestCase
     {
         $this->store(array_diff_key(Config::defaults(), array_flip(['enabled', 'show_on_login', 'banner_text_color'])));
         $config = Config::read();
-        $this->assertSame(1, $config['enabled']);
+        // A missing switch reads as the install default: inactive.
+        $this->assertSame(0, $config['enabled']);
         $this->assertSame(1, $config['show_on_login']);
         $this->assertSame('auto', $config['banner_text_color']);
     }

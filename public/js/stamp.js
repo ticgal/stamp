@@ -180,19 +180,32 @@
       customText.setCustomValidity(tooLong ? 'Please use no more than 500 Unicode code points.' : '');
     };
 
-    // Only Custom text uses the text and color fields; disabled inputs are not submitted, so the server keeps saved values.
+    // Disabled inputs are not submitted, so the server keeps saved values: everything but Active is disabled while
+    // inactive, and only Custom uses the text and color fields.
+    var settingNames = ['environment', 'custom_text', 'color', 'show_on_login', 'mode', 'banner_text_color', 'opacity', 'size', 'rotation', 'position'];
     var syncCustomText = function () {
       if (!form) return;
       var selected = form.querySelector('input[name="environment"]:checked');
       var isCustom = !!selected && selected.value === 'custom';
       var enabled = form.querySelector('input[type="checkbox"][name="enabled"]');
+      var isActive = !enabled || enabled.checked;
+      form.querySelectorAll('input, select, textarea').forEach(function (input) {
+        if (settingNames.indexOf(input.name) === -1) return;
+        var isCustomField = !!input.closest('[data-stamp-custom-field]');
+        input.disabled = !isActive || (isCustomField && !isCustom);
+        // Select2 and Spectrum draw their own widgets; keep them in step with the original input.
+        if (window.jQuery) {
+          var $input = window.jQuery(input);
+          if (input.tagName === 'SELECT' && $input.data('select2')) $input.trigger('change.select2');
+          if (typeof $input.spectrum === 'function' && $input.data('spectrum.id') !== undefined) {
+            $input.spectrum(input.disabled ? 'disable' : 'enable');
+          }
+        }
+      });
       form.querySelectorAll('[data-stamp-custom-field]').forEach(function (field) {
         field.classList.toggle('d-none', !isCustom);
-        field.querySelectorAll('input').forEach(function (input) {
-          input.disabled = !isCustom;
-        });
       });
-      customText.required = isCustom && (!enabled || enabled.checked);
+      customText.required = isCustom && isActive;
     };
 
     customText.addEventListener('input', validateCustomText);

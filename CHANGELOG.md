@@ -5,6 +5,8 @@
 
 ### Features
 
+- New installations start with Stamp turned off, so nothing appears until an administrator activates it.
+- While Stamp is turned off, its other settings are greyed out and keep their saved values.
 - Choose whether the stamp also appears on the login and password pages.
 - Preset environments now use fixed colors: green for Development, orange for Testing and red-orange for Preproduction, all with black text.
 - The color picker now applies only to Custom.
