@@ -35,7 +35,7 @@ use Glpi\Plugin\Hooks;
 use GlpiPlugin\Stamp\Header;
 use GlpiPlugin\Stamp\Settings;
 
-define('PLUGIN_STAMP_VERSION', '0.3.0');
+define('PLUGIN_STAMP_VERSION', '0.4.0');
 
 function plugin_version_stamp(): array
 {
@@ -45,7 +45,7 @@ function plugin_version_stamp(): array
         'author' => 'TICGAL',
         'license' => 'AGPLv3+',
         'requirements' => [
-            'glpi' => ['min' => '12.0.0', 'max' => '12.0.99'],
+            'glpi' => ['min' => '11.0.9', 'max' => '12.0.99'],
             'php' => ['min' => '8.3'],
         ],
     ];

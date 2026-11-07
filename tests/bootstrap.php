@@ -31,13 +31,13 @@
 
 declare(strict_types=1);
 
-// PHPUnit bootstrap: boots a GLPI 12 test instance (GLPI_ROOT) as the `glpi`
+// PHPUnit bootstrap: boots a GLPI 11 or 12 test instance (GLPI_ROOT) as the `glpi`
 // super-admin and makes sure the plugin is installed and active.
-// Run with: ~/containers/testing/phpunit.sh run 65509 (see docs/testing/TESTING-dev.md).
+// Run with: ~/containers/testing/phpunit.sh run 65511 (GLPI 11.0.12) or 65509 (GLPI 12.0.1); see docs/testing/TESTING-dev.md.
 
 $glpi_root = getenv('GLPI_ROOT') ?: dirname(__DIR__, 3);
 if (!is_file($glpi_root . '/vendor/autoload.php')) {
-    echo "GLPI root not found: set GLPI_ROOT to a GLPI 12 source checkout.\n";
+    echo "GLPI root not found: set GLPI_ROOT to a GLPI 11 or 12 source checkout.\n";
     exit(1);
 }
 
@@ -70,6 +70,12 @@ if (!\Plugin::isPluginActive('stamp')) {
     $plugin->bootPlugins();
     $plugin->init();
     \Session::changeProfile($profiles[0]);
+    // GLPI 12 mounts plugin template namespaces at kernel boot, when Stamp was not active yet
+    // on a freshly installed test database; mount it now (GLPI 11 builds the loader lazily).
+    $loader = \Glpi\Application\View\TemplateRenderer::getInstance()->getEnvironment()->getLoader();
+    if ($loader instanceof \Twig\Loader\FilesystemLoader && !in_array('stamp', $loader->getNamespaces(), true)) {
+        $loader->addPath(dirname(__DIR__) . '/templates', 'stamp');
+    }
 }
 
 if (!\Plugin::isPluginActive('stamp')) {

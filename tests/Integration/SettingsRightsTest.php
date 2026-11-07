@@ -97,8 +97,10 @@ final class SettingsRightsTest extends StampTestCase
         $this->assertStringNotContainsString('At least one field has an incorrect value', $this->renderTab());
     }
 
-    /** Security audit 05 SEV-01: the save endpoint must require re-authentication like core's settings save. */
-    public function testSaveEndpointRequiresRightAndReauthenticationBeforeWriting(): void
+    /**
+     * Security audit 05 SEV-01: the save endpoint runs core's settings checks before writing.
+     */
+    public function testSaveEndpointChecksRightsBeforeWriting(): void
     {
         $source = (string) file_get_contents(dirname(__DIR__, 2) . '/front/config.form.php');
         $write = strpos($source, 'setConfigurationValues');
@@ -107,6 +109,17 @@ final class SettingsRightsTest extends StampTestCase
             $position = strpos($source, $gate);
             $this->assertNotFalse($position, "$gate is missing");
             $this->assertLessThan($write, $position, "$gate must run before the write");
+        }
+    }
+
+    /**
+     * Security audit 05 SEV-01: on GLPI 12, checkGlobal(UPDATE) on Config also requires re-authentication.
+     * GLPI 11 has none, like core's own settings save.
+     */
+    public function testConfigRequiresReauthenticationOnGlpi12(): void
+    {
+        if (version_compare(GLPI_VERSION, '12.0.0-dev', '<')) {
+            $this->markTestSkipped('GLPI 11 has no re-authentication.');
         }
         $this->assertTrue((new \ReflectionMethod(CoreConfig::class, 'itemTypeRequiresReauthentication'))->invoke(null));
     }

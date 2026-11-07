@@ -34,10 +34,11 @@ declare(strict_types=1);
 use GlpiPlugin\Stamp\Config as StampConfig;
 use GlpiPlugin\Stamp\Settings;
 
-// GLPI 12 bootstraps legacy plugin routes before executing this file.
+// GLPI 11 and 12 bootstrap legacy plugin routes before executing this file.
 Session::checkRight(Config::$rightname, UPDATE);
-// Like core's own settings save, require identity confirmation (re-authentication);
-// core redirects to the prompt and replays this POST afterwards.
+// Same check as core's own settings save. On GLPI 12 it also requires identity confirmation
+// (re-authentication): core redirects to the prompt and replays this POST afterwards.
+// GLPI 11 has no re-authentication, so there it is a plain rights check, like core's settings.
 (new Config())->checkGlobal(UPDATE);
 if (!Plugin::isPluginActive('stamp')) {
     throw new Glpi\Exception\Http\NotFoundHttpException();
@@ -46,7 +47,8 @@ if (!Plugin::isPluginActive('stamp')) {
 $config = StampConfig::read();
 $error = null;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    // GLPI 12 checks request origin in its controller listener before this runs.
+    // Core's controller listener has already rejected forged requests before this runs:
+    // GLPI 11 checks the one-time CSRF token; GLPI 12 checks request origin.
     try {
         $config = StampConfig::validate($_POST, StampConfig::read());
         Config::setConfigurationValues('plugin:stamp', $config);
