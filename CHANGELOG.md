@@ -5,6 +5,7 @@
 
 ### Features
 
+- Stamp now works on GLPI 11 as well as GLPI 12.
 - Stamp is now available in Galician, Spanish, French and Portuguese.
 - The README now credits Olivier Moron's Watermark plugin as Stamp's inspiration and explains how Stamp's approach differs.
 - New installations start with Stamp turned off, so nothing appears until an administrator activates it.
