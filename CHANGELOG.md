@@ -3,6 +3,8 @@
 
 ## [Unreleased]
 
+*Working version: 1.0.0-beta1.*
+
 ### Features
 
 - Stamp now works on GLPI 11 (11.0.9 or later) as well as GLPI 12.
