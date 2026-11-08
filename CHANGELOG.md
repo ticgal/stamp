@@ -15,7 +15,8 @@
 - Choose whether the stamp also appears on the login and password pages.
 - Preset environments now use fixed colors, green for Development, orange for Testing and red for Preproduction, so you can tell them apart at a glance.
 - Custom keeps its own color picker, so you can still choose any color you like.
-- Clearer settings labels: Custom, Text, Stamp color, Show as, Automatic and Watermark.
+- Clearer settings labels in GLPI's own wording: Enable, Custom, Text, Stamp color, Type, Display on login page, Automatic and Watermark.
+- The settings tab keeps only one help tooltip, listing the placeholders you can use in Text.
 - Introduce environment labels for GLPI 12.
 - Choose Preproduction, Testing, Development, or custom text.
 - Display an environment banner, watermark, or both.
@@ -34,7 +35,7 @@
 
 - Invalid settings now show GLPI's standard error message in your language instead of an untranslated field name.
 - Saving Stamp settings now asks you to confirm your identity, like GLPI's own settings.
-- With Show on login off, logged-out visitors no longer see the stamp on error pages or the public FAQ.
+- With Display on login page off, logged-out visitors no longer see the stamp on error pages or the public FAQ.
 - Keep the watermark above tabs, panels, and dialogs while allowing clicks through it.
 - Keep rotated watermarks inside small screens.
 - Choose a readable banner text color automatically.
