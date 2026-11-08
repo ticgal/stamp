@@ -13,7 +13,7 @@
 - New installations start with Stamp turned off, so nothing appears until an administrator activates it.
 - While Stamp is turned off, its other settings are greyed out and keep their saved values.
 - Choose whether the stamp also appears on the login and password pages.
-- Preset environments now use fixed colors, green for Development, orange for Testing and red-orange for Preproduction, so you can tell them apart at a glance.
+- Preset environments now use fixed colors, green for Development, orange for Testing and red for Preproduction, so you can tell them apart at a glance.
 - Custom keeps its own color picker, so you can still choose any color you like.
 - Clearer settings labels: Custom, Text, Stamp color, Show as, Automatic and Watermark.
 - Introduce environment labels for GLPI 12.
