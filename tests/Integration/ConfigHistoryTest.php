@@ -93,7 +93,7 @@ final class ConfigHistoryTest extends StampTestCase
                 ['position (plugin:stamp) center', 'top-left'],
             ],
             array_map(static fn(array $log): array => [$log['old_value'], $log['new_value']], $logs),
-            'Only the two changed settings are logged, in save order.'
+            'Only the two changed settings are logged, in save order.',
         );
         foreach ($logs as $log) {
             $this->assertStringContainsString((string) $_SESSION['glpiname'], $log['user_name']);
@@ -119,7 +119,7 @@ final class ConfigHistoryTest extends StampTestCase
 
         $this->assertSame(
             [['show_on_login (plugin:stamp) ', '1']],
-            array_map(static fn(array $log): array => [$log['old_value'], $log['new_value']], $this->stampLogsSince($before))
+            array_map(static fn(array $log): array => [$log['old_value'], $log['new_value']], $this->stampLogsSince($before)),
         );
     }
 }

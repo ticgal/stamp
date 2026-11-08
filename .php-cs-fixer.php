@@ -20,4 +20,6 @@ $rules = [
 return $config
     ->setRules($rules)
     ->setFinder($finder)
-    ->setUsingCache(false);
+    ->setUsingCache(false)
+    // Stamp's floor is PHP 8.3; let the fixer run on the newer PHP used locally and in CI.
+    ->setUnsupportedPhpVersionAllowed(true);

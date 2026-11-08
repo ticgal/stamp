@@ -10,3 +10,6 @@ tools/manual-generator/dist/
 tools/manual-generator/exposure-candidates.json
 .phpunit.cache/
 /test-results/
+
+# Temporary PHPStan config written by tools/phpstan.sh when GLPI_ROOT is set
+/.phpstan.local.neon

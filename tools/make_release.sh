@@ -119,6 +119,12 @@ if [ -f "$PARENT_FOLDER_PATH/tools/php-cs-fixer.sh" ]; then
     echo "Initiating PHP CS Fixer"
     chmod +x $PARENT_FOLDER_PATH/tools/php-cs-fixer.sh
     bash $PARENT_FOLDER_PATH/tools/php-cs-fixer.sh
+    # The package is built from the committed files, so a style fix made here would not ship.
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "PHP CS Fixer changed these files; review and commit them, then package again:"
+        git status --short
+        exit 1
+    fi
 fi
 
 # Perform PHPStan analysis
