@@ -111,5 +111,6 @@ export const routes = {
   settings: '/front/config.form.php?forcetab=' + encodeURIComponent('GlpiPlugin\\Stamp\\Settings$1'),
   // Any ordinary central page does for showing the stamp over real content.
   home: '/front/central.php',
-  tickets: '/front/ticket.php',
+  // An empty list with no dashboard cards: the Tickets page shows demo counters that change on every run.
+  assets: '/front/computer.php',
 };

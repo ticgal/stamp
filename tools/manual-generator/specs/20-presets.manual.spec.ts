@@ -16,7 +16,7 @@ async function applyPreset(page: import('@playwright/test').Page, name: 'Preprod
     await pick(page, 'Type', 'Banner only');
     await pick(page, 'Banner text color', 'Automatic');
   });
-  await page.goto(routes.tickets);
+  await page.goto(routes.assets);
   await page.waitForLoadState('networkidle');
   await expect(banner(page)).toContainText(name);
 }

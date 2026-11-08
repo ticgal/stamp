@@ -1,6 +1,6 @@
 import { test, expect } from '../lib/manual-recorder';
 import { login } from '../lib/glpi';
-import { openSettings, form, setEnabled, setEnvironment, pick, save, banner } from './stamp-ui';
+import { openSettings, form, setEnabled, setEnvironment, pick, dropdown, save, banner } from './stamp-ui';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -75,9 +75,8 @@ test('Configuring Stamp', async ({ manual, page }) => {
       await pick(page, 'Type', 'Banner and watermark');
       await pick(page, 'Banner text color', 'Automatic');
       await manual.shot('display', {
-        target: page.getByRole('combobox', { name: 'Type' }),
-        pad: 220,
-        highlight: [page.getByRole('combobox', { name: 'Type' }), page.getByRole('combobox', { name: 'Banner text color' })],
+        target: form(page),
+        highlight: [dropdown(page, 'Type'), dropdown(page, 'Banner text color'), page.getByText('Display on login page', { exact: true })],
         caption: 'The Display group: Type, Banner text color and Display on login page',
       });
     },
@@ -100,8 +99,8 @@ test('Configuring Stamp', async ({ manual, page }) => {
       await page.locator('#stamp-rotation').fill('30');
       await pick(page, 'Position', 'Center');
       await manual.shot('watermark', {
-        target: page.locator('#stamp-opacity'),
-        pad: 260,
+        target: form(page),
+        highlight: [page.locator('#stamp-opacity'), page.locator('#stamp-size'), page.locator('#stamp-rotation'), dropdown(page, 'Position')],
         caption: 'The Watermark group',
       });
     },
@@ -120,7 +119,7 @@ test('Configuring Stamp', async ({ manual, page }) => {
       await expect(banner(page)).toBeVisible();
       await manual.shot('saved', {
         highlight: banner(page),
-        caption: 'After saving, the banner appears across the top of the page',
+        caption: 'After saving, the banner appears across the bottom of the page',
       });
     },
   );

@@ -39,7 +39,7 @@ test('Writing a custom label', async ({ manual, page }) => {
         await pick(page, 'Type', 'Banner only');
         await pick(page, 'Banner text color', 'Automatic');
       });
-      await page.goto(routes.tickets);
+      await page.goto(routes.assets);
       await page.waitForLoadState('networkidle');
       await expect(banner(page)).toContainText(DEMO.custom.resolved);
       await manual.shot('custom-banner', {
@@ -64,7 +64,7 @@ test('Writing a custom label', async ({ manual, page }) => {
         await page.locator('#stamp-rotation').fill(DEMO.watermark.rotation);
         await pick(page, 'Position', 'Center');
       });
-      await page.goto(routes.tickets);
+      await page.goto(routes.assets);
       await page.waitForLoadState('networkidle');
       await expect(watermark(page)).toBeAttached();
       await manual.shot('custom-watermark', { caption: 'The same label as a centred watermark' });

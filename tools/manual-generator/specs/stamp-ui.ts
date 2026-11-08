@@ -26,14 +26,28 @@ export async function setEnvironment(page: Page, name: Environment): Promise<voi
   await page.getByRole('radio', { name }).check();
 }
 
-/** GLPI dropdowns are select2 widgets: open the combobox, then pick the option by its label. */
+/** Form field names behind the labels the manual uses (verified against the live form). */
+const SELECT_NAME: Record<string, string> = {
+  'Type': 'mode',
+  'Banner text color': 'banner_text_color',
+  'Position': 'position',
+};
+
+/**
+ * GLPI dropdowns are select2 widgets layered over a real <select>. Driving the <select>
+ * fires the change event select2 listens to, so the widget updates exactly as if clicked and
+ * no popup has to be opened (the popup is flaky to target and never needs photographing).
+ */
 export async function pick(page: Page, label: string, option: string): Promise<void> {
-  await page.getByRole('combobox', { name: label }).click();
-  await page.getByRole('option', { name: option, exact: true }).click();
+  await page.locator(`select[name="${SELECT_NAME[label]}"]`).selectOption({ label: option });
 }
 
+/** The visible select2 box of a dropdown, for shots that point at it. */
+export const dropdown = (page: Page, label: string) =>
+  page.locator(`[aria-labelledby="select2-dropdown_${SELECT_NAME[label]}_stamp-container"]`);
+
 export async function save(page: Page): Promise<void> {
-  await page.getByRole('button', { name: /^Save$/ }).click();
+  await form(page).locator('button[name="update"]').click();
   await page.waitForLoadState('networkidle');
 }
 
