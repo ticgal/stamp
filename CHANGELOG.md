@@ -28,6 +28,7 @@
 - Show the current GLPI address in custom labels with {url}.
 - Show the custom text field only when Custom is selected.
 - Match the look of GLPI's other general settings tabs.
+- The watermark can now be rotated up to 90 degrees either way, for vertical text.
 
 ### Bugs
 
