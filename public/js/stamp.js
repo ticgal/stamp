@@ -223,8 +223,11 @@
 
   onReady(function () {
     setupForm();
-    // GLPI loads settings tabs through AJAX, after the initial page is ready.
-    new MutationObserver(setupForm).observe(document.body, { childList: true, subtree: true });
+    // GLPI loads settings tabs through AJAX, after the initial page is ready. Only Setup > General
+    // (core's /front/config.form.php, or Stamp's own) can host the Stamp tab, so other pages skip the watcher.
+    if (/\/front\/config\.form\.php$/.test(window.location.pathname)) {
+      new MutationObserver(setupForm).observe(document.body, { childList: true, subtree: true });
+    }
     setup();
   });
 })();
