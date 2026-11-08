@@ -150,6 +150,7 @@ FILES_TO_DELETE=(
     # github files
     ".github"
     ".gitignore"
+    ".gitattributes"
     ".keep"
     "ISSUE_TEMPLATE.md"
     "PULL_REQUEST_TEMPLATE.md"
@@ -167,10 +168,13 @@ FILES_TO_DELETE=(
     ".phpcs.xml"
     ".twig_cs.dist.php"
     "phpstan.neon"
-    "composer.lock"
+    # Node tooling (manual generator, browser tests)
+    "package.json"
+    "package-lock.json"
     ".composer.hash"
     "phpunit.xml.dist"
     "locales/localazy*"
+    "locales/*.pot"
     "RoboFile.php"
     ".travis.yml"
     ".coveralls.yml"
@@ -181,10 +185,13 @@ FILES_TO_DELETE=(
     )
 
 # loop through the array and delete each file
-for file in "${FILES_TO_DELETE[@]}"; do
-    if [ -e "$file" ]; then
-        rm -rf "$file"
-    fi
+# entries are left unquoted on purpose so wildcard entries (locales/*.pot) expand
+for pattern in "${FILES_TO_DELETE[@]}"; do
+    for file in $pattern; do
+        if [ -e "$file" ]; then
+            rm -rf "$file"
+        fi
+    done
 done
 
 # CLAUDE.md files are developer-only AI assistant instructions, not part of
@@ -195,6 +202,8 @@ find . -iname "CLAUDE.md" -type f -delete
 if [ -f composer.json ]; then
     echo "Removing development dependencies"
     composer install --no-dev --quiet
+    # composer install recreates the lock file; it is a development file
+    rm -f composer.lock
 fi
 
 cd ..
