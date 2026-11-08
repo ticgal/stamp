@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 01:34+0100\n"
+"POT-Creation-Date: 2026-11-08 12:18+0100\n"
 "PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: front/config.form.php:53
+#: front/config.form.php:55
 msgid "Settings saved."
 msgstr ""
 
@@ -49,96 +49,84 @@ msgstr ""
 msgid "Choose a valid color."
 msgstr ""
 
-#: templates/config.html.twig:50
-msgid "When inactive, no banner or watermark is shown. Settings are kept."
-msgstr ""
-
-#: templates/config.html.twig:72
+#: templates/config.html.twig:71
 msgid "Text"
 msgstr ""
 
-#: templates/config.html.twig:79
+#: templates/config.html.twig:78
 msgid ""
 "Up to 500 characters, shown as plain text. Placeholders: {entity}, "
 "{username}, {url}, {environment}."
 msgstr ""
 
-#: templates/config.html.twig:82
+#: templates/config.html.twig:81
 msgid "Stamp color"
 msgstr ""
 
-#: templates/config.html.twig:89
+#: templates/config.html.twig:88
 msgid "Display"
 msgstr ""
 
-#: templates/config.html.twig:90
-msgid "Show on login"
-msgstr ""
-
-#: templates/config.html.twig:93
-msgid "Also show the stamp on the login and password-reset pages."
-msgstr ""
-
-#: templates/config.html.twig:96
+#: templates/config.html.twig:91
 msgid "Banner and watermark"
 msgstr ""
 
-#: templates/config.html.twig:97
+#: templates/config.html.twig:92
 msgid "Banner only"
 msgstr ""
 
-#: templates/config.html.twig:98
+#: templates/config.html.twig:93
 msgid "Watermark only"
 msgstr ""
 
 #: templates/config.html.twig:99
-msgid "Show as"
-msgstr ""
-
-#: templates/config.html.twig:104
 msgid "Automatic"
 msgstr ""
 
-#: templates/config.html.twig:105
+#: templates/config.html.twig:100
 msgid "White"
 msgstr ""
 
-#: templates/config.html.twig:107
+#: templates/config.html.twig:102
 msgid "Banner text color"
 msgstr ""
 
-#: templates/config.html.twig:112
+#: templates/config.html.twig:106
+msgid "Display on login page"
+msgstr ""
+
+#: templates/config.html.twig:111
 msgid "Watermark"
 msgstr ""
 
-#: templates/config.html.twig:114
+#: templates/config.html.twig:113
 msgid "Opacity (%)"
 msgstr ""
 
-#: templates/config.html.twig:115
+#: templates/config.html.twig:114
 msgid "Font size (px)"
 msgstr ""
 
-#: templates/config.html.twig:116
+#: templates/config.html.twig:115
 msgid "Rotation (degrees)"
 msgstr ""
 
-#: templates/config.html.twig:127
+#: templates/config.html.twig:126
 msgid "Center"
 msgstr ""
 
-#: templates/config.html.twig:128
+#: templates/config.html.twig:127
 msgid "Top left"
 msgstr ""
 
-#: templates/config.html.twig:129
+#: templates/config.html.twig:128
 msgid "Top right"
 msgstr ""
 
-#: templates/config.html.twig:130
+#: templates/config.html.twig:129
 msgid "Bottom left"
 msgstr ""
 
-#: templates/config.html.twig:131
+#: templates/config.html.twig:130
 msgid "Bottom right"
 msgstr ""

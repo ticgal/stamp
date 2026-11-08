@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Stamp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 01:34+0100\n"
+"POT-Creation-Date: 2026-11-08 12:18+0100\n"
 "PO-Revision-Date: 2026-11-07 01:27+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: front/config.form.php:53
+#: front/config.form.php:55
 msgid "Settings saved."
 msgstr "Configuración gardada."
 
@@ -48,94 +48,86 @@ msgstr "Introduza un texto personalizado."
 msgid "Choose a valid color."
 msgstr "Escolla unha cor válida."
 
-#: templates/config.html.twig:50
-msgid "When inactive, no banner or watermark is shown. Settings are kept."
-msgstr "Mentres está inactivo non se mostra ningún banner nin marca de auga. A configuración consérvase."
-
-#: templates/config.html.twig:72
+#: templates/config.html.twig:71
 msgid "Text"
 msgstr "Texto"
 
-#: templates/config.html.twig:79
-msgid "Up to 500 characters, shown as plain text. Placeholders: {entity}, {username}, {url}, {environment}."
-msgstr "Ata 500 caracteres, mostrados como texto sen formato. Marcadores: {entity}, {username}, {url}, {environment}."
+#: templates/config.html.twig:78
+msgid ""
+"Up to 500 characters, shown as plain text. Placeholders: {entity}, "
+"{username}, {url}, {environment}."
+msgstr ""
+"Ata 500 caracteres, mostrados como texto sen formato. Marcadores: {entity}, "
+"{username}, {url}, {environment}."
 
-#: templates/config.html.twig:82
+#: templates/config.html.twig:81
 msgid "Stamp color"
 msgstr "Cor do selo"
 
-#: templates/config.html.twig:89
+#: templates/config.html.twig:88
 msgid "Display"
 msgstr "Visualización"
 
-#: templates/config.html.twig:90
-msgid "Show on login"
-msgstr "Mostrar no inicio de sesión"
-
-#: templates/config.html.twig:93
-msgid "Also show the stamp on the login and password-reset pages."
-msgstr "Mostrar tamén o selo nas páxinas de inicio de sesión e de restablecemento do contrasinal."
-
-#: templates/config.html.twig:96
+#: templates/config.html.twig:91
 msgid "Banner and watermark"
 msgstr "Banner e marca de auga"
 
-#: templates/config.html.twig:97
+#: templates/config.html.twig:92
 msgid "Banner only"
 msgstr "Só banner"
 
-#: templates/config.html.twig:98
+#: templates/config.html.twig:93
 msgid "Watermark only"
 msgstr "Só marca de auga"
 
 #: templates/config.html.twig:99
-msgid "Show as"
-msgstr "Mostrar como"
-
-#: templates/config.html.twig:104
 msgid "Automatic"
 msgstr "Automático"
 
-#: templates/config.html.twig:105
+#: templates/config.html.twig:100
 msgid "White"
 msgstr "Branco"
 
-#: templates/config.html.twig:107
+#: templates/config.html.twig:102
 msgid "Banner text color"
 msgstr "Cor do texto do banner"
 
-#: templates/config.html.twig:112
+#: templates/config.html.twig:106
+msgid "Display on login page"
+msgstr "Mostrar na páxina de inicio de sesión"
+
+#: templates/config.html.twig:111
 msgid "Watermark"
 msgstr "Marca de auga"
 
-#: templates/config.html.twig:114
+#: templates/config.html.twig:113
 msgid "Opacity (%)"
 msgstr "Opacidade (%)"
 
-#: templates/config.html.twig:115
+#: templates/config.html.twig:114
 msgid "Font size (px)"
 msgstr "Tamaño da letra (px)"
 
-#: templates/config.html.twig:116
+#: templates/config.html.twig:115
 msgid "Rotation (degrees)"
 msgstr "Rotación (graos)"
 
-#: templates/config.html.twig:127
+#: templates/config.html.twig:126
 msgid "Center"
 msgstr "Centro"
 
-#: templates/config.html.twig:128
+#: templates/config.html.twig:127
 msgid "Top left"
 msgstr "Arriba á esquerda"
 
-#: templates/config.html.twig:129
+#: templates/config.html.twig:128
 msgid "Top right"
 msgstr "Arriba á dereita"
 
-#: templates/config.html.twig:130
+#: templates/config.html.twig:129
 msgid "Bottom left"
 msgstr "Abaixo á esquerda"
 
-#: templates/config.html.twig:131
+#: templates/config.html.twig:130
 msgid "Bottom right"
 msgstr "Abaixo á dereita"
