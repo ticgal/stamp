@@ -9,3 +9,4 @@ tools/manual-generator/playwright-report/
 tools/manual-generator/dist/
 tools/manual-generator/exposure-candidates.json
 .phpunit.cache/
+/test-results/
