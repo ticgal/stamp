@@ -51,9 +51,12 @@ final class Header implements \Stringable
         $entityName = '';
         $username = '';
         if (!$anonymous) {
-            $entity = new \Entity();
-            if ($entity->getFromDB(\Session::getActiveEntity())) {
-                $entityName = (string) $entity->fields['completename'];
+            // Only custom text can show {entity}: skip the entity query on every other page render.
+            if ($config['environment'] === 'custom' && str_contains($config['custom_text'], '{entity}')) {
+                $entity = new \Entity();
+                if ($entity->getFromDB(\Session::getActiveEntity())) {
+                    $entityName = (string) $entity->fields['completename'];
+                }
             }
             $username = (string) ($_SESSION['glpiname'] ?? '');
         }
