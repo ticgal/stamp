@@ -18,6 +18,9 @@
     <source>
         <include>
             <directory suffix=".php">src</directory>
+            <directory suffix=".php">front</directory>
+            <file>hook.php</file>
+            <file>setup.php</file>
         </include>
     </source>
 </phpunit>
