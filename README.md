@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TICGAL-Dev/stamp/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/TICGAL-Dev/stamp/actions/workflows/ci.yml)
 
-Stamp identifies a GLPI instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Version 1.0.0-beta1 is a pre-release of 1.0.0.
+Stamp identifies a GLPI instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Version 1.0.0-beta2 is a pre-release of 1.0.0.
 
 | Requirement | Supported | Tested |
 | --- | --- | --- |
