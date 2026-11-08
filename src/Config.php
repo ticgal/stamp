@@ -117,7 +117,7 @@ final class Config
             throw new \InvalidArgumentException(__('Choose a valid color.', 'stamp'));
         }
         $result['color'] = $color;
-        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-60, 60]] as $name => [$min, $max]) {
+        foreach (['opacity' => [5, 50], 'size' => [20, 120], 'rotation' => [-90, 90]] as $name => [$min, $max]) {
             if (!is_int($input[$name] ?? null) && !is_string($input[$name] ?? null)) {
                 throw self::invalid();
             }
