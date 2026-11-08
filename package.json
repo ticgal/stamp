@@ -1,0 +1,17 @@
+{
+  "name": "glpi-plugin-stamp",
+  "private": true,
+  "description": "Dev-only tooling for the Stamp plugin: user-manual screenshot generator (tools/manual-generator)",
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  },
+  "scripts": {
+    "manual": "npm run manual:fixture:restore && npm run manual:capture && npm run manual:render",
+    "manual:capture": "tools/manual-generator/run.sh",
+    "manual:render": "node tools/manual-generator/render-manual.mjs",
+    "manual:fixture:dump": "tools/manual-generator/fixtures/dump.sh",
+    "manual:fixture:restore": "tools/manual-generator/fixtures/restore.sh",
+    "manual:sync:bookstack": "tools/manual-generator/sync-bookstack.sh",
+    "manual:sync:glpi-kb": "tools/manual-generator/sync-glpi-kb.sh"
+  }
+}

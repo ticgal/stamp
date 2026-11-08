@@ -1,0 +1,45 @@
+name: glpi-manual-stamp
+
+services:
+  glpi:
+    image: glpi/glpi:11.0.12
+    ports:
+      - "65321:80"
+    environment:
+      GLPI_INSTALL: "false"
+      GLPI_DB_HOST: glpi-db
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
+      GLPI_DB_PASSWORD: glpi
+      GLPI_PATHS_PLUGINS_DOC: /plugins/stamp
+      GLPI_LOG_LEVEL: debug
+    volumes:
+      - glpi-data:/var/www/glpi
+      - ../../:/var/www/glpi/plugins/stamp:rw
+    depends_on:
+      glpi-db:
+        condition: service_healthy
+    healthcheck:
+      test: curl -f http://localhost/index.php || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  glpi-db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
+      MARIADB_PASSWORD: glpi
+    volumes:
+      - glpi-db-data:/var/lib/mysql
+    healthcheck:
+      test: mariadb-admin -u root -proot ping -h localhost
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  glpi-data:
+  glpi-db-data:

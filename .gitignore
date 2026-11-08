@@ -3,4 +3,9 @@ composer.lock
 
 # Local manual publishing credentials must never be committed.
 /tools/manual-generator/manual.env
+/node_modules
+tools/manual-generator/test-results/
+tools/manual-generator/playwright-report/
+tools/manual-generator/dist/
+tools/manual-generator/exposure-candidates.json
 .phpunit.cache/
