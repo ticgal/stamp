@@ -29,7 +29,8 @@
 
 .glpi-stamp-banner {
   position: fixed;
-  z-index: 1020;
+  /* Above GLPI's debug toolbar (1030), below Bootstrap's offcanvas and modal layers (1040 and up). */
+  z-index: 1035;
   right: 0;
   bottom: 0;
   left: 0;

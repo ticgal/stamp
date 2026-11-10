@@ -36,6 +36,7 @@
 
 ### Bugs
 
+- The banner now shows above GLPI's debug toolbar instead of behind it.
 - Invalid settings now show GLPI's standard error message in your language instead of an untranslated field name.
 - Saving Stamp settings now asks you to confirm your identity, like GLPI's own settings.
 - With Display on login page off, logged-out visitors no longer see the stamp on error pages or the public FAQ.
