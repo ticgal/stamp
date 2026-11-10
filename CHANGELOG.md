@@ -32,6 +32,7 @@
 - Match the look of GLPI's other general settings tabs.
 - The watermark can now be rotated up to 90 degrees either way, for vertical text.
 - Opacity can now go up to 100%, for a fully solid banner and watermark.
+- The banner is now as tall as GLPI's own bottom bars, such as the ticket form's Answer and Save bar, so they line up.
 - New installations now start with the watermark rotated 90 degrees (vertical text).
 
 ### Bugs

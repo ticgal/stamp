@@ -35,8 +35,12 @@
   bottom: 0;
   left: 0;
   box-sizing: border-box;
-  display: block;
-  min-height: 2.5rem;
+  /* Flex centers the icon and text vertically in the taller bar. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Same height as GLPI's bottom bars: the ticket form footer (3.5rem plus its 1px top border). */
+  min-height: calc(3.5rem + 1px);
   padding: 0.65rem 1rem;
   background: var(--stamp-color, #c6531b);
   color: var(--stamp-banner-text, #fff);
