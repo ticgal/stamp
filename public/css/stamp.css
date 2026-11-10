@@ -40,6 +40,8 @@
   background: var(--stamp-color, #c6531b);
   color: var(--stamp-banner-text, #fff);
   font: 600 0.95rem/1.35 sans-serif;
+  /* Same transparency as the watermark, so buttons fixed to the bottom of the page stay visible underneath. */
+  opacity: var(--stamp-opacity, 0.18);
   text-align: center;
   overflow-wrap: anywhere;
   white-space: normal;

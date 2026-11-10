@@ -3,7 +3,7 @@
 
 ## [Unreleased]
 
-*Working version: 1.0.0-beta2.*
+*Working version: 1.0.0-beta3.*
 
 ### Features
 
@@ -28,6 +28,7 @@
 - Turn the environment label off without losing its settings.
 - Show the current GLPI address in custom labels with {url}.
 - Show the custom text field only when Custom is selected.
+- The banner now uses the same transparency as the watermark, so buttons at the bottom of the page stay visible behind it.
 - Match the look of GLPI's other general settings tabs.
 - The watermark can now be rotated up to 90 degrees either way, for vertical text.
 
