@@ -54,7 +54,7 @@ regression. That is the second job this pipeline does.
   "scripts": {
     "manual": "npm run manual:fixture:restore && npm run manual:capture && npm run manual:render",
     "manual:capture": "tools/manual-generator/run.sh",
-    "manual:render": "node tools/manual-generator/render-manual.mjs",
+    "manual:render": "tools/manual-generator/render-manual.sh",
     "manual:fixture:dump": "tools/manual-generator/fixtures/dump.sh",
     "manual:fixture:restore": "tools/manual-generator/fixtures/restore.sh",
     "manual:pdf": "tools/manual-generator/build-pdf.sh",
