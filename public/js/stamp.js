@@ -76,7 +76,7 @@
     var positions = ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
     var position = positions.indexOf(config.position) !== -1 ? config.position : 'center';
     var color = validColor(config.color);
-    var opacity = boundedNumber(config.opacity, 18, 5, 50) / 100;
+    var opacity = boundedNumber(config.opacity, 18, 5, 100) / 100;
     var size = boundedNumber(config.size, 48, 20, 120);
     var rotation = boundedNumber(config.rotation, -30, -90, 90);
     var root = document.documentElement;

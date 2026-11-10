@@ -110,7 +110,7 @@
 
     {{ fields.largeTitle(__('Watermark', 'stamp'), 'ti ti-droplet') }}
     {% for name, field in {
-        'opacity': {label: __('Opacity (%)', 'stamp'), min: 5, max: 50},
+        'opacity': {label: __('Opacity (%)', 'stamp'), min: 5, max: 100},
         'size': {label: __('Font size (px)', 'stamp'), min: 20, max: 120},
         'rotation': {label: __('Rotation (degrees)', 'stamp'), min: -90, max: 90},
     } %}

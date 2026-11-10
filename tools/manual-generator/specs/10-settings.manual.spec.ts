@@ -86,7 +86,7 @@ test('Configuring Stamp', async ({ manual, page }) => {
     'watermark',
     'Adjust the watermark',
     'These fields only matter when the **Type** includes the watermark.\n\n' +
-      '- **Opacity (%)** — how faint the watermark is, from 5 to 50.\n' +
+      '- **Opacity (%)** — how faint the watermark is, from 5 to 100.\n' +
       '- **Font size (px)** — the size of its lettering, from 20 to 120.\n' +
       '- **Rotation (degrees)** — the angle of the text, from -90 to 90. Use 90 or -90 for ' +
       'vertical text.\n' +
