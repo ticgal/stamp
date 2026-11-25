@@ -11,7 +11,6 @@
     "manual:render": "tools/manual-generator/render-manual.sh",
     "manual:fixture:dump": "tools/manual-generator/fixtures/dump.sh",
     "manual:fixture:restore": "tools/manual-generator/fixtures/restore.sh",
-    "manual:sync:bookstack": "tools/manual-generator/sync-bookstack.sh",
-    "manual:sync:glpi-kb": "tools/manual-generator/sync-glpi-kb.sh"
+    "manual:sync:bookstack": "tools/manual-generator/sync-bookstack.sh"
   }
 }

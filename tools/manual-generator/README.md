@@ -59,8 +59,7 @@ regression. That is the second job this pipeline does.
     "manual:fixture:restore": "tools/manual-generator/fixtures/restore.sh",
     "manual:pdf": "tools/manual-generator/build-pdf.sh",
     "manual:all": "for l in en_GB es_ES; do MANUAL_LOCALE=$l npm run manual; done",
-    "manual:sync:bookstack": "tools/manual-generator/sync-bookstack.sh",
-    "manual:sync:glpi-kb": "tools/manual-generator/sync-glpi-kb.sh"
+    "manual:sync:bookstack": "tools/manual-generator/sync-bookstack.sh"
   },
   "devDependencies": {
     "@playwright/test": "PIN-EXACT-VERSION"
@@ -97,7 +96,7 @@ files, screenshots, `.manifests/`, the hand-written `docs/kb/<slug>.md` and its 
 `docs/kb/<slug>.<locale>.html` deliverable) — is gitignored, except `docs/manual/.bookstack-map.json`, which is always tracked, not just
 the intermediates. It's all rebuildable from `specs/`/`fixtures.ts`/the golden fixture, or
 lives durably in BookStack and/or GLPI's own Knowledge base once synced (see
-`sync-bookstack.sh`/`sync-glpi-kb.sh`); keeping it in git just meant every regeneration was a
+`sync-bookstack.sh`); keeping it in git just meant every regeneration was a
 diff-heavy commit for content the repo doesn't need to carry. `manual.env` is
 machine-specific — commit a `manual.env.example` instead.
 

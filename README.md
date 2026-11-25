@@ -1,7 +1,5 @@
 # Stamp
 
-[![CI](https://github.com/TICGAL-Dev/stamp/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/TICGAL-Dev/stamp/actions/workflows/ci.yml)
-
 Stamp identifies a GLPI instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Version 1.0.0-beta3 is a pre-release of 1.0.0.
 
 | Requirement | Supported | Tested |
@@ -37,6 +35,6 @@ The custom text accepts up to 500 Unicode code points and is required only while
 
 Placeholders apply to the custom text only and expand once. If expansion is empty, the marker reads “Custom”. Preset environments display their translated names. Deactivation removes the display; reinstallation preserves settings; uninstall removes Stamp's settings.
 
-GLPI 11.0.9 to 11.0.11 are supported but not tested. Continuous integration runs PHP linting, the coding standard, PHPStan and the PHPUnit suite on GLPI 11.0.12 and 12.0.1 with PHP 8.5 and 8.6; tests fail on any PHP deprecation. Run the PHPUnit suite (`tests/Integration/`) against a GLPI 11 or 12 source checkout with an installed test database: `GLPI_ROOT=<glpi> GLPI_ENVIRONMENT=testing GLPI_CONFIG_DIR=<glpi>/tests/config <glpi>/vendor/bin/phpunit` from this directory. Browser checks require Playwright with Chromium: run `node tests/render.cjs` (set `PLAYWRIGHT_MODULE` to an installed Playwright module path when needed). `node tests/glpi.cjs` checks an installed, active plugin on GLPI 11 or 12 (it detects the version and checks the one-time CSRF token on 11 or the re-authentication prompt on 12) in a disposable development instance; configure `GLPI_URL`, `GLPI_USER`, and `GLPI_PASSWORD` (defaults: localhost:60512, glpi/glpi). It temporarily changes Stamp settings and restores them. `node tests/acceptance.cjs` adds role, entity, dialog and adversarial-text checks using GLPI's demo accounts, and `tests/lifecycle.sh` exercises reinstall, deactivation and uninstall in a podman instance (`GLPI_WEB`, `GLPI_DB`, `GLPI_URL`); both restore the original settings. Build an installation archive with `python3 tools/package.py /tmp/glpi-stamp-1.0.0-beta3.tar.bz2`. Packaging includes only runtime files, this README, the changelog, and the license; it excludes internal `docs`, tests, tools, Git metadata, and local credentials.
+GLPI 11.0.9 to 11.0.11 are supported but not tested. Continuous integration runs PHP linting, the coding standard, static analysis and the PHPUnit suite on GLPI 11.0.12 and 12.0.1 with PHP 8.5 and 8.6; tests fail on any PHP deprecation. To run the PHPUnit suite (`tests/Integration/`), use a GLPI 11 or 12 source checkout with an installed test database: `GLPI_ROOT=<glpi> GLPI_ENVIRONMENT=testing GLPI_CONFIG_DIR=<glpi>/tests/config <glpi>/vendor/bin/phpunit` from this directory. A manual acceptance checklist is in [TESTING.md](TESTING.md).
 
 Author: TICGAL. Licensed under AGPL-3.0-or-later; see [LICENSE](LICENSE). Stamp is a new implementation inspired by the purpose of the [Watermark](https://github.com/tomolimo/watermark) plugin.

@@ -33,7 +33,7 @@ declare(strict_types=1);
 
 // PHPUnit bootstrap: boots a GLPI 11 or 12 test instance (GLPI_ROOT) as the `glpi`
 // super-admin and makes sure the plugin is installed and active.
-// Run with: ~/containers/testing/phpunit.sh run 65511 (GLPI 11.0.12) or 65509 (GLPI 12.0.1); see docs/testing/TESTING-dev.md.
+// Run with: GLPI_ROOT=<glpi> GLPI_ENVIRONMENT=testing GLPI_CONFIG_DIR=<glpi>/tests/config <glpi>/vendor/bin/phpunit (GLPI 11 or 12 checkout with a test DB); see TESTING.md.
 
 $glpi_root = getenv('GLPI_ROOT') ?: dirname(__DIR__, 3);
 if (!is_file($glpi_root . '/vendor/autoload.php')) {
