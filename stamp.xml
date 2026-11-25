@@ -1,0 +1,53 @@
+<root>
+   <name>Stamp</name>
+   <key>stamp</key>
+   <state>beta</state>
+   <logo>https://raw.githubusercontent.com/ticgal/stamp/multimedia/stamp.png</logo>
+   <description>
+      <short>
+         <en>Identify your GLPI preproduction, testing and development environments with a banner, a watermark, or both</en>
+      </short>
+      <long>
+         <en>
+Stamp makes it impossible to confuse one GLPI instance with another. It shows an environment banner, a text watermark, or both, on every page, including for self-service users and, unless you turn it off, on the login page.
+
+Choose Preproduction, Testing or Development, each with a fixed color (red, orange and green) so the kind of environment is recognisable at a glance on every instance, or use Custom text and color with placeholders such as the entity, the user name and the instance address. Banner text color, watermark opacity, size, rotation and position are configurable.
+
+Stamp is configured from its own tab under Setup > General, can be switched off without losing its settings, and works on GLPI 11 and GLPI 12.
+         </en>
+      </long>
+   </description>
+   <homepage>https://tic.gal</homepage>
+   <download>https://github.com/ticgal/stamp</download>
+   <issues>https://github.com/ticgal/stamp/issues</issues>
+   <readme>https://github.com/ticgal/stamp/blob/develop/README.md</readme>
+   <authors>
+      <author>TICGAL</author>
+   </authors>
+   <versions>
+      <version>
+         <num>1.0.0-beta3</num>
+         <compatibility>~11.0.9||~12.0.0</compatibility>
+         <download_url>https://github.com/ticgal/stamp/releases/download/1.0.0-beta3/glpi-stamp-1.0.0-beta3.tar.bz2</download_url>
+      </version>
+   </versions>
+   <langs>
+      <lang>en_GB</lang>
+      <lang>es_ES</lang>
+      <lang>fr_FR</lang>
+      <lang>gl_ES</lang>
+      <lang>pt_PT</lang>
+   </langs>
+   <license>AGPL v3+</license>
+   <tags>
+      <en>
+         <tag>Environment</tag>
+         <tag>Interface</tag>
+      </en>
+   </tags>
+   <screenshots>
+      <screenshot>https://raw.githubusercontent.com/ticgal/stamp/multimedia/stamp-1.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/ticgal/stamp/multimedia/stamp-2.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/ticgal/stamp/multimedia/stamp-3.png</screenshot>
+   </screenshots>
+</root>
