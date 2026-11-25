@@ -3,7 +3,7 @@
 
 ## [Unreleased]
 
-*Working version: 1.0.0-beta3.*
+## [1.0.0] - 2026-11-25
 
 ### Features
 
