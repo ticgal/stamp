@@ -1,7 +1,7 @@
 <root>
    <name>Stamp</name>
    <key>stamp</key>
-   <state>beta</state>
+   <state>stable</state>
    <logo>https://raw.githubusercontent.com/ticgal/stamp/multimedia/stamp.png</logo>
    <description>
       <short>
@@ -26,9 +26,9 @@ Stamp is configured from its own tab under Setup > General, can be switched off 
    </authors>
    <versions>
       <version>
-         <num>1.0.0-beta3</num>
+         <num>1.0.0</num>
          <compatibility>~11.0.9||~12.0.0</compatibility>
-         <download_url>https://github.com/ticgal/stamp/releases/download/1.0.0-beta3/glpi-stamp-1.0.0-beta3.tar.bz2</download_url>
+         <download_url>https://github.com/ticgal/stamp/releases/download/1.0.0/glpi-stamp-1.0.0.tar.bz2</download_url>
       </version>
    </versions>
    <langs>
