@@ -1,6 +1,6 @@
 # Stamp
 
-Stamp identifies a GLPI instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page.
+Stamp identifies a GLPI instance with an environment banner, a text watermark, or both. Labels appear for all users, including self-service users and, unless you turn it off, visitors to the login page. Version 1.0.0-beta3 is a pre-release of 1.0.0.
 
 | Requirement | Supported | Tested |
 | --- | --- | --- |
