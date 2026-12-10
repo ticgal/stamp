@@ -20,7 +20,7 @@ Stamp is configured from its own tab under Setup > General, can be switched off 
    <homepage>https://tic.gal</homepage>
    <download>https://github.com/ticgal/stamp</download>
    <issues>https://github.com/ticgal/stamp/issues</issues>
-   <readme>https://github.com/ticgal/stamp/blob/develop/README.md</readme>
+   <readme>https://github.com/ticgal/stamp/blob/main/README.md</readme>
    <authors>
       <author>TICGAL</author>
    </authors>
