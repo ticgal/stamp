@@ -18,7 +18,7 @@ Stamp is configured from its own tab under Setup > General, can be switched off 
       </long>
    </description>
    <homepage>https://tic.gal</homepage>
-   <download>https://github.com/ticgal/stamp</download>
+   <download>https://github.com/ticgal/stamp/releases</download>
    <issues>https://github.com/ticgal/stamp/issues</issues>
    <readme>https://github.com/ticgal/stamp/blob/main/README.md</readme>
    <authors>
